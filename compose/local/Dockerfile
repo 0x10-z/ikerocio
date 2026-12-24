@@ -1,11 +1,10 @@
-FROM node:20.10.0-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
 COPY ./ikerocio/package*.json /app/
 
 RUN npm install
-RUN npm install -D postcss-cli
 
 COPY ./ikerocio /app/
 

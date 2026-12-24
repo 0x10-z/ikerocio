@@ -1,26 +1,25 @@
-FROM node:20.10.0-alpine as build
+FROM node:26-alpine AS build
 
 WORKDIR /app
-ENV PATH /app/node_modules/.bin:$PATH
+ENV PATH=/app/node_modules/.bin:$PATH
 
 COPY ./ikerocio/package.json /app
 COPY ./ikerocio/package-lock.json /app
 
 RUN npm ci --silent
-RUN npm install -D postcss-cli --silent
 
 COPY ./ikerocio/ /app/
 
 RUN npm run build
 
 # production environment
-FROM node:20.10.0-alpine as production
+FROM node:26-alpine AS production
 
 WORKDIR /app
 
 COPY ./ikerocio/package.json ./ikerocio/package-lock.json /app/
 
-RUN npm ci --production
+RUN npm ci --omit=dev
 
 COPY --from=build /app/.next /app/.next
 COPY --from=build /app/public /app/public

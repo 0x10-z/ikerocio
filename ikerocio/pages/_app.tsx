@@ -1,18 +1,22 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import ReactGA from "react-ga4";
 
 export default function App({ Component, pageProps }: AppProps) {
-  const [isWinter, setIsWinter] = useState(false);
-
   useEffect(() => {
     ReactGA.initialize("G-5DWQZQ9EZD");
 
-    // Se calcula en el cliente: la página es estática y, si no, quedaría fijado el mes del build
-    setIsWinter([11, 0, 1].includes(new Date().getMonth()));
+    // Nieve en diciembre, enero y febrero, según la fecha del visitante
+    if (![11, 0, 1].includes(new Date().getMonth())) return;
+
+    const snow = document.createElement("script");
+    snow.src = "https://app.embed.im/snow.js";
+    snow.defer = true;
+    document.body.appendChild(snow);
+
+    return () => snow.remove();
   }, []);
 
   return (
@@ -40,7 +44,6 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta name="msapplication-TileColor" content="#da532c" />
         <meta name="theme-color" content="#ffffff" />
       </Head>
-      {isWinter && <Script src="https://app.embed.im/snow.js" />}
       <Component {...pageProps} />
     </>
   );

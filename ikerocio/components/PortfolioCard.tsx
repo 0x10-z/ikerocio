@@ -1,5 +1,6 @@
 import useIndexTranslation from "@/hooks/IndexTranslation";
-import { SiGithub } from "react-icons/si";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FC } from "react";
 import { Globe } from "lucide-react";
 
@@ -59,7 +60,7 @@ export const PortfolioCard: FC<PortfolioCardProps> = ({
               target="_blank"
               className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-gray-800 bg-white text-gray-900 text-sm font-semibold shadow hover:bg-gray-900 hover:text-white transition-all duration-300 w-full sm:w-auto text-center"
             >
-              <SiGithub className="w-5 h-5" />
+              <FontAwesomeIcon icon={faGithub} className="w-5 h-5" />
               {t("seeRepo")}
             </a>
           )}

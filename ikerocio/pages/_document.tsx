@@ -1,30 +1,16 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import Script from "next/script";
-import Link from "next/link";
 
 export default function Document() {
-  const currentDate = new Date();
-  const currentMonth = currentDate.getMonth(); // 0 = enero, 1 = febrero, ...
-  const isWinter = () => {
-    return currentMonth === 11 || currentMonth === 0 || currentMonth === 1;
-  };
   return (
-    <Html lang="en">
+    <Html>
       <Head>
-        {isWinter() && (
-          <Script
-            defer
-            src="https://app.embed.im/snow.js?{{ current_month }}"
-          />
-        )}
         {/*<!-- SEO
             ================================================== -->*/}
         <meta
           name="description"
-          content="{% block site_description %}Professional Software Developer{% endblock site_description %}"
+          content="Professional Software Developer"
         />
         <meta name="author" content="Iker Ocio, https://ikerocio.com" />
-        <Link href="https://ikerocio.com" />
 
         <link
           rel="apple-touch-icon"

@@ -6,37 +6,35 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.5.1",
-    "@fortawesome/free-brands-svg-icons": "^6.5.1",
-    "@fortawesome/free-regular-svg-icons": "^6.5.1",
-    "@fortawesome/free-solid-svg-icons": "^6.5.1",
-    "@fortawesome/react-fontawesome": "^0.2.0",
-    "@heroicons/react": "^2.0.18",
-    "@material-tailwind/react": "^2.1.5",
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/react-fontawesome": "^3.5.0",
     "animate.css": "^4.1.1",
-    "lucide-react": "^0.511.0",
-    "next": "14.2.29",
-    "next-translate": "^2.6.2",
-    "next-translate-plugin": "^2.6.2",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-ga4": "^2.1.0",
-    "react-icons": "^5.5.0",
-    "sharp": "^0.33.5",
-    "tailwindcss": "3.4.17",
-    "typed.js": "^2.1.0"
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "next-translate": "^3.2.0",
+    "next-translate-plugin": "^3.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-ga4": "^3.0.1",
+    "typed.js": "^3.0.0"
   },
   "devDependencies": {
-    "@types/node": "20.17.50",
-    "@types/react": "18.3.22",
-    "@types/react-dom": "18.3.7",
-    "autoprefixer": "10.4.16",
-    "eslint": "8.57.1",
-    "eslint-config-next": "14.2.29",
-    "postcss": "8.5.3",
-    "typescript": "5.8.3"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }

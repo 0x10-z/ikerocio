@@ -1,5 +1,5 @@
 import useIndexTranslation from "@/hooks/IndexTranslation";
-import { useState, useRef } from "react";
+import { useState, useRef, type JSX } from "react";
 
 interface EducationFieldProps {
   title: string;

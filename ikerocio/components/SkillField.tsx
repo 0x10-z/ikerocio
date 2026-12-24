@@ -1,6 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { IconDefinition } from "@fortawesome/free-solid-svg-icons";
-import { useState, useEffect } from "react";
 
 interface SkillFieldProps {
   fa: IconDefinition;
@@ -17,7 +16,6 @@ export default function SkillField({
   description,
   canBeClicked = false,
 }: SkillFieldProps) {
-  console.log(title + " - " + canBeClicked);
   return (
     <div
       style={{ pointerEvents: canBeClicked ? "auto" : "none" }}
