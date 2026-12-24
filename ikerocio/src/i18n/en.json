@@ -103,5 +103,7 @@
   "latestPosts": "Latest posts (in Spanish)",
   "allPosts": "See the whole blog",
   "role": "Technical Lead at Bystronic Software",
-  "roleBystronic": "Technical Lead"
+  "roleBystronic": "Technical Lead",
+  "moreProjects": "More projects",
+  "code": "Code"
 }
