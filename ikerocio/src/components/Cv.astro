@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import photo from '../assets/iker.png'
+import { certs, educations, experiences, projects, rrss, skills } from '../data/cv'
+import en from '../i18n/en.json'
+import es from '../i18n/es.json'
+import Base from '../layouts/Base.astro'
+import { getPosts } from '../lib/blog'
+import Icon from './Icon.astro'
+import PostList from './PostList.astro'
+
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props
+const texts: Record<string, string> = lang === 'en' ? en : es
+const t = (key: string) => {
+  if (!(key in texts)) throw new Error(`Falta el texto ${key} en ${lang}`)
+  return texts[key]
+}
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,jpg,webp}', { eager: true })
+const img = (path: string) => files[`../assets/${path}`].default
+const site = (path: string) => new URL(path, Astro.site).href
+const schema = [
+  { '@type': 'WebSite', name: 'Iker Ocio', url: site('/'), inLanguage: ['es', 'en'] },
+  {
+    '@type': 'ProfilePage',
+    url: site(lang === 'en' ? '/en' : '/'),
+    mainEntity: {
+      '@type': 'Person',
+      '@id': site('/#iker'),
+      name: 'Iker Ocio Zuazo',
+      url: site('/'),
+      image: site(photo.src),
+      description: t('metaDescription'),
+      email: 'mailto:iker@ikerocio.com',
+      jobTitle: lang === 'en' ? 'Software engineer' : 'Ingeniero de software',
+      worksFor: { '@type': 'Organization', name: experiences[0].title, url: experiences[0].url },
+      alumniOf: [...new Set(educations.map((e) => t(e.title)))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+      knowsAbout: skills.map((s) => t(s.title)),
+      sameAs: rrss.map((r) => r.url).filter((url) => url.startsWith('https')),
+    },
+  },
+]
+const latest = (await getPosts()).slice(0, 3)
+---
+<Base title="Iker Ocio Zuazo" description={t('metaDescription')} lang={lang} translated schema={schema}>
+  <section class="wrap hero">
+    <Image src={photo} alt="Iker Ocio Zuazo" width={199} densities={[1, 2]} loading="eager" fetchpriority="high" />
+    <div>
+      <h1>Iker Ocio Zuazo</h1>
+      <p class="lead">{t('personalDescription1')}</p>
+      <p>{t('personalDescription2')} {t('personalDescription4')}</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('skills')}</h2>
+    <div class="skills">
+      {skills.map((s) => (
+        <div>
+          <h3><Icon name={s.icon} color={s.color} />{t(s.title)}</h3>
+          <p>{t(s.text)}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('experience')}</h2>
+    <div class="two">
+      <div>
+        {experiences.map((e) => (
+          <article class="job">
+            <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
+            <div>
+              <h3>{e.title} {e.url === '#' ? <span class="date">{t(e.date)}</span> : <a class="date" href={e.url}>{t(e.date)}</a>}</h3>
+              <p>{t(e.text)}</p>
+              <ul class="tags">{e.badges.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div>
+        <h3 class="sub"><Icon name="faGraduationCap" />{t('education')}</h3>
+        {educations.map((e) => (
+          <article class="job">
+            <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
+            <div>
+              <h4>{t(e.title)} <a class="date" href={e.url}>{e.date}</a></h4>
+              <p>{t(e.text)}</p>
+              <details>
+                <summary>{t(e.thesisType === 'TFG' ? 'seeTfg' : 'seeTfm')}</summary>
+                <p><strong>{t(e.thesisTitle)}</strong></p>
+                <p>{t(e.thesisText).replace(/[[\]]/g, '')}</p>
+              </details>
+            </div>
+          </article>
+        ))}
+        <h3 class="sub"><Icon name="faCertificate" />{t('cert')}</h3>
+        <ul class="plain">{certs.map((c) => <li><a href={c.url}>{t(c.title)}</a></li>)}</ul>
+        <h3 class="sub"><Icon name="faUser" />{t('aboutMe')}</h3>
+        <p>{t('aboutMeDescription')}</p>
+        <h3 class="sub"><Icon name="faShareNodes" />{t('socialNetworks')}</h3>
+        <ul class="plain">{rrss.map((r) => <li><Icon name={r.icon} /><a href={r.url}>{r.title}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('latestPosts')}</h2>
+    <PostList posts={latest} level="h3" />
+    <p><a href="/blog">{t('allPosts')}</a></p>
+  </section>
+
+  <section class="wrap" id="portfolio">
+    <h2>{t('projects')}</h2>
+    <div class="projects">
+      {projects.map((p) => (
+        <article>
+          <Image src={img(p.image)} alt="" width={400} height={220} fit="cover" densities={[1, 2]} />
+          <h3>{p.title}</h3>
+          <p>{t(p.text)}</p>
+          <ul class="tags">{p.tags.map((tag) => <li>{tag}</li>)}</ul>
+          <p class="links">
+            {p.url && <a class="button main" href={p.url}>{t('seeDemo')}<span class="sr"> {p.title}</span></a>}
+            {p.code && <a class="button" href={p.code}>{t('seeRepo')}<span class="sr"> {p.title}</span></a>}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<script>
+  // Nieve en diciembre, enero y febrero, según la fecha del visitante
+  if ([11, 0, 1].includes(new Date().getMonth())) {
+    const snow = document.createElement('script')
+    snow.src = 'https://app.embed.im/snow.js'
+    snow.defer = true
+    document.body.append(snow)
+  }
+</script>

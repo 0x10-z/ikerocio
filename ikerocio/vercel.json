@@ -1,0 +1,212 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/pandora-ctf",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog/ctf-pandora",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pandora-ctf",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog/ctf-pandora",
+      "permanent": true
+    },
+    {
+      "source": "/symfony-1-y-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog/symfonos-1-y-2-write-up",
+      "permanent": true
+    },
+    {
+      "source": "/blog/symfony-1-y-2",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog/symfonos-1-y-2-write-up",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(ciberseguridad-en-redes-ot-vs-redes-it-que-son-y-como-protegerlas|ctf-antique|ctf-horizontall|ctf-jeeves|ctf-return|ctf-validation|despliega-una-web-en-la-red-tor-deep-web|docker-puede-ser-un-problema-de-seguridad|ejpt-review-2022|no-twitter-no-ha-dejado-de-ser-seguro|osint-redes-inalambricas|permitir-subir-archivos-a-tu-web-es-peligroso|por-que-deberias-proteger-node-red|retrogasteiz|sql-injection-para-dummies|symfonos-1-y-2-write-up)",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/page/:n",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/#portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/tags/:tag/feed.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/tags/feed.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/tags/pentesting",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/tags/hacking",
+      "permanent": true
+    },
+    {
+      "source": "/tags/seguridad",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/tags/ciberseguridad",
+      "permanent": true
+    },
+    {
+      "source": "/tags/:tag(ciberseguridad|hacking|ctf|docker|windows|phishing|net|desarrollo-de-software|proyectos-personales)",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/tags/:tag",
+      "permanent": true
+    },
+    {
+      "source": "/tags/:tag",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/blog",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog\\.ikerocio\\.com"
+        }
+      ],
+      "destination": "https://www.ikerocio.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/es",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}

@@ -1,22 +1,36 @@
-# Ikerocio.com
+# ikerocio.com
 
-## Deploy NextJS
-
-```sh
-current_date=$(date +'%y.%m.%d-%H%M%S')
-echo APP_VERSION=$current_date > ikerocio/.env.local
-```
-
-## Deployment debug in local
-
-First of all, create network manually
+Web personal y blog de Iker Ocio, hechos con [Astro](https://astro.build) y desplegados en Vercel. El código está en `ikerocio/`.
 
 ```sh
-docker network create ikerocio_network
+cd ikerocio
+npm install
+npm run dev      # http://localhost:4321, con los borradores visibles
+npm run build
 ```
 
-Then, run docker-compose
+## Escribir un post
 
-```sh
-docker-compose -f production.yml up
+Crea `ikerocio/src/content/blog/<url-del-post>/index.md` y deja las imágenes en esa misma carpeta:
+
+```md
+---
+title: Mi post
+date: 2026-12-24
+summary: Una frase para Google y para el listado.
+tags: [Docker, Ciberseguridad]
+image: ./portada.webp
+draft: true
+---
+
+Texto en markdown, con ![una descripción](./captura.webp).
 ```
+
+`image`, `updated` y `draft` son opcionales. Con `draft: true` el post no se publica. Las imágenes se optimizan solas.
+
+## Dónde está cada cosa
+
+- `src/data/cv.ts`: experiencia, formación, diplomas y proyectos.
+- `src/i18n/`: textos de la portada en español e inglés.
+- `src/styles.css`: todo el estilo.
+- `vercel.json`: redirecciones desde blog.ikerocio.com.

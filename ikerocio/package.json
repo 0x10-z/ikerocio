@@ -1,38 +1,17 @@
 {
-  "name": "ikerocio_nextjs",
-  "version": "0.1.0",
+  "name": "ikerocio",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint ."
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-brands-svg-icons": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
-    "@fortawesome/react-fontawesome": "^3.5.0",
-    "animate.css": "^4.1.1",
-    "lucide-react": "^1.96.0",
-    "next": "^16.5.3",
-    "next-translate": "^3.2.0",
-    "next-translate-plugin": "^3.2.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-ga4": "^3.0.1",
-    "typed.js": "^3.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.7.1",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
-    "postcss": "^8.5.35",
-    "tailwindcss": "^3.4.19",
-    "typescript": "^5.9.3"
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
   },
   "engines": {
     "node": "26.x"

@@ -1,0 +1,11 @@
+---
+import * as brands from '@fortawesome/free-brands-svg-icons'
+import * as solid from '@fortawesome/free-solid-svg-icons'
+
+interface Props { name: string; color?: string }
+const { name, color = 'currentColor' } = Astro.props
+const icon = ({ ...solid, ...brands } as Record<string, any>)[name]
+if (!icon) throw new Error(`No existe el icono ${name}`)
+const [width, height, , , path] = icon.icon
+---
+<svg class="icon" viewBox={`0 0 ${width} ${height}`} fill={color} aria-hidden="true"><path d={path} /></svg>

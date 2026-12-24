@@ -1,0 +1,106 @@
+---
+title: "Cómo recuperar archivos en un sistema Windows con línea de comandos"
+date: 2024-10-20
+summary: "Guía paso a paso para recuperar archivos borrados de un USB formateado con Windows File Recovery (winfr), con sus modos avanzados y alternativas gráficas."
+tags: [Windows]
+image: "./como-recuperar-winfr.webp"
+---
+
+## Introducción
+
+Con el lanzamiento de Windows 10, Microsoft incluyó una herramienta gratuita y poderosa para la recuperación de archivos llamada **Windows File Recovery**. Esta herramienta, disponible desde la versión 19041, permite a los usuarios recuperar archivos borrados de sus discos duros, memorias USB y otros dispositivos de almacenamiento. 
+
+**Windows File Recovery** es una solución nativa y completamente gratuita que puedes instalar desde la [Microsoft Store](https://apps.microsoft.com/detail/9n26s50ln705?hl=en-US&gl=US), y aunque se utiliza a través de la línea de comandos, ofrece una amplia gama de modos para la recuperación de archivos en diferentes tipos de sistemas de archivos (NTFS, FAT, exFAT y ReFS).
+
+En este post, te guiaremos paso a paso para recuperar archivos de un USB que ha sido formateado utilizando **Windows File Recovery**.
+
+[Link a soporte oficial de Microsoft](https://support.microsoft.com/es-es/windows/recuperar-archivos-perdidos-en-windows-10-61f5b28a-f5b8-3cc2-0f8e-a63cb4e1d4c4)
+
+## Proceso de Recuperación
+
+Primero, añadimos algunas fotos a un dispositivo USB con el que vamos a realizar la demostración.
+
+![Explorador de Windows con tres imágenes guardadas en la unidad USB](./1.webp)
+
+Forzamos un formateo de la unidad E: para proceder a intentar recuperar los archivos formateados.
+
+![Formateo del USB](./2.webp)
+
+## Instalar Windows File Recovery
+
+Despues, debemos instalar la herramienta Windows File Recovery desde la Microsoft Store.
+
+![Instalación de Windows File Recovery](./3.webp)
+
+Abrimos PowerShell como administrador para tener los permisos necesarios y ejecutamos el siguiente comando para iniciar la recuperación:
+
+```ps
+winfr E: D:\UsbRecovery\ /extensive /n *.*
+```
+
+1. `E:`: Es la primera opción, especifica el dispositivo o unidad donde queremos intentar la recuperación de los archivos (en este caso, la unidad E:).
+2. `D:\UsbRecovery\`: Es la segunda opción, especifica el directorio donde se guardarán los archivos recuperados (en este caso, en D:\UsbRecovery\).
+3. `/extensive`: Es la opción que indica que se realizará un escaneo extensivo. Este tipo de escaneo es más profundo y se recomienda cuando los archivos se han perdido por formateo o daño en el sistema de archivos.
+3. `/n *.*`: Es el filtro que especifica los archivos que deseas recuperar. En este caso, `*.*` indica que se intentará recuperar todos los archivos de cualquier tipo.
+
+![Ejecución de Windows File Recovery](./4.webp)
+
+Después de varios minutos, habremos recuperado una cantidad significativa de archivos, más incluso de los que podíamos pensar al principio de la prueba. Ten en cuenta que puedes recuperar archivos de hace varios años, incluso si has formateado el dispositivo en numerosas ocasiones.
+
+Navegando por las carpetas, encontramos las imágenes que añadimos inicialmente.
+
+![Archivos recuperados](./6.webp)
+
+En esta prueba, hemos hecho un uso muy simple del comando, pero es importante tener en cuenta las diferentes características y opciones que ofrece la herramienta.
+
+## Decidir qué modo usar
+
+Usa la siguiente tabla para ayudarte a decidir qué modo utilizar. Si no estás seguro, comienza con el modo predeterminado.
+
+| Circunstancias                              | Modo Recomendado                                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------------------------|
+| **NTFS** Eliminado recientemente            | Valor predeterminado                                                                 |
+| **NTFS** Eliminado hace un tiempo           | Segmento, seguido de Firma                                                           |
+| **NTFS** Después de formatear un disco      | Segmento, seguido de Firma                                                           |
+| **NTFS** Disco dañado                       | Segmento, seguido de Firma                                                           |
+| **FAT, exFAT**                              | Firma (si se admite el tipo de archivo de recuperación, consulta la tabla siguiente)  |
+
+### Tipos de Archivo y Grupos de Extensiones de Modo de Firma
+
+En la siguiente tabla se resumen los grupos de extensiones y los tipos de archivo admitidos para cada grupo al usar el modificador `/y:<tipo(s)>`. Ten en cuenta que `winfr` no admite todo tipo de archivos, como por ejemplo `.webp`. Si es tu caso, prueba con otras herramientas como **Recuva** o **Disk Drill**.
+
+| Grupo Extensión | Tipo de Archivo                                                                                       |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| **ASF**         | wma, wmv, asf                                                                                         |
+| **JPEG**        | jpg, jpeg, jpe, jif, jfif, jfi                                                                        |
+| **MP3**         | mp3                                                                                                   |
+| **MPEG**        | mpeg, mp4, mpg, m4a, m4v, m4b, m4r, mov, 3gp, qt                                                      |
+| **PDF**         | pdf                                                                                                   |
+| **PNG**         | png                                                                                                   |
+| **CÓDIGO**      | zip, docx, xlsx, pptx, odt, ods, odp, odg, odi, odf, odc, odm, ott, otg, otp, ots, otc, oti, otf, oth |
+
+## Tiempo de Espera
+
+Dependiendo del tamaño del USB o disco, la recuperación puede tardar desde unos minutos hasta varias horas. Esto varía según la cantidad de datos que deba procesar.
+
+## Compatibilidad
+
+Esta herramienta está disponible para Windows 10, versión 19041.0 o superior. Admite los sistemas de archivos NTFS, FAT, exFAT y ReFS.
+
+## Herramientas Alternativas
+
+Existen otras herramientas de recuperación de archivos, como **Recuva** (dejo un [post sobre recuperar un USB que pide formatear](https://www.iortizdezarate.com/blog/recuperando-un-usb-que-pide-formatear) muy interesante al respecto), pero Windows File Recovery tiene la ventaja de ser una solución nativa y gratuita para los usuarios de Windows.
+
+### No pude recuperar el archivo, ¿y ahora qué?
+
+Si los modos predeterminado o de segmento no funcionan, intenta usar el **modo de firma** si el tipo de archivo es compatible. A veces, los archivos pueden estar sobrescritos, especialmente en discos SSD.
+
+### WinfrGUI - Una opción más amigable
+
+Si prefieres evitar la línea de comandos, existe una aplicación llamada **WinfrGUI** que ofrece una interfaz gráfica muy sencilla para realizar las mismas operaciones de recuperación.
+
+![WinfrGUI](./5.webp)
+
+## Conclusión
+
+Bueno, espero que este tutorial te haya sido de utilidad para recuperar tus archivos en sistemas Windows utilizando la línea de comandos. Si tienes alguna duda o te encuentras con algún problema durante el proceso, no dudes en dejar tu consulta en los comentarios. ¡Estaré encantado de ayudarte! Además, si conoces otras herramientas o métodos que te hayan funcionado, compártelos también para que podamos aprender juntos.
