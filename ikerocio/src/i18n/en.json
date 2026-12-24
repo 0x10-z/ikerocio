@@ -100,10 +100,10 @@
   "projectNseHelper": "Search official and third-party Nmap NSE scripts and copy the command",
   "projectPasswordChecker": "Estimate how long a password would take to crack with each hash algorithm",
   "projects": "Projects",
-  "metaDescription": "Iker Ocio Zuazo, Technical Lead at Bystronic and founder of Cronoly. Experience, projects and a blog on development and cybersecurity.",
+  "metaDescription": "Iker Ocio Zuazo, Technical Lead @ Bystronic and founder of Cronoly. Experience, projects and a blog on development and cybersecurity.",
   "latestPosts": "Latest posts (in Spanish)",
   "allPosts": "See the whole blog",
-  "role": "Technical Lead at Bystronic Software and founder of Cronoly",
+  "role": "Technical Lead @ Bystronic Software and founder of Cronoly",
   "roleBystronic": "Technical Lead",
   "moreProjects": "More projects",
   "code": "Code"
