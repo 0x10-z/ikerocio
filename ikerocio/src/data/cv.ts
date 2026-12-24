@@ -26,6 +26,12 @@ export const skills = [
     "color": "#CA8A04"
   },
   {
+    "title": "skillAi",
+    "text": "skillAiDescription",
+    "icon": "faRobot",
+    "color": "#0D9488"
+  },
+  {
     "title": "skillDataAnalysis",
     "text": "skillDataAnalysisDescription",
     "icon": "faChartBar",

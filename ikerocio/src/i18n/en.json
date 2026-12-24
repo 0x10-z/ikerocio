@@ -17,6 +17,8 @@
   "skillGitDescription": "I use it for everything I build, almost always from the terminal. I adapt the branching strategy to each project.",
   "skillArchitecture": "Software Architecture",
   "skillArchitectureDescription": "I look for the balance between pragmatic and dogmatic. I've been through complex refactorings, and I use DDD or hexagonal architecture when the context calls for it.",
+  "skillAi": "AI in development",
+  "skillAiDescription": "I use AI every day and keep refining how to do it without losing control of the code. I still believe in PRs reviewed by people, team guardrails and thinking about the architecture first, so that only the code we need gets generated.",
   "skillDataAnalysis": "Data Analysis",
   "skillDataAnalysisDescription": "I've done it mostly in academia: getting something useful out of the data and making decisions with it in hand.",
   "skillCybersec": "Cybersecurity",
