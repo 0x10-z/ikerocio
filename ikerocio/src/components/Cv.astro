@@ -33,7 +33,7 @@ const schema = [
       image: site(photo.src),
       description: t('metaDescription'),
       email: 'mailto:iker@ikerocio.com',
-      jobTitle: lang === 'en' ? 'Software engineer' : 'Ingeniero de software',
+      jobTitle: t('roleBystronic'),
       worksFor: { '@type': 'Organization', name: experiences[0].title, url: experiences[0].url },
       alumniOf: [...new Set(educations.map((e) => t(e.title)))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       knowsAbout: skills.map((s) => t(s.title)),
@@ -48,7 +48,8 @@ const latest = (await getPosts()).slice(0, 3)
     <Image src={photo} alt="Iker Ocio Zuazo" width={199} densities={[1, 2]} loading="eager" fetchpriority="high" />
     <div>
       <h1>Iker Ocio Zuazo</h1>
-      <p class="lead">{t('personalDescription1')}</p>
+      <p class="lead">{t('role')}</p>
+      <p>{t('personalDescription1')}</p>
       <p>{t('personalDescription2')} {t('personalDescription4')}</p>
     </div>
   </section>
