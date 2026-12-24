@@ -78,4 +78,4 @@ Recuerda reiniciar el equipo después de ejecutar cada comando.
 
 Dejo una imágen cortesía de [Dall·E2](https://openai.com/index/dall-e-2/)
 
-![](./docker-for-windows-and-virtualbox.webp)
+![Portada: VirtualBox y Docker conviviendo en el mismo entorno](./docker-for-windows-and-virtualbox.webp)

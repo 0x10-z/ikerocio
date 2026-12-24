@@ -1,16 +1,16 @@
 ---
 title: "OSINT - Redes inalámbricas"
 date: 2022-12-29
-summary: "En este post resumo qué es OSINT (inteligencia de fuentes libres) y su importancia en la obtención de información pública. También destaco la herramienta Wigle, que registra la ubicación de puntos de acceso inalámbricos y comento su uso y estadísticas. Además, comparto mi prueba personal de localizar una vivienda a partir de una red WiFi. Aporto la reflexión de cómo la información pública puede ser utilizada por diversos actores y la importancia de conocer estas herramientas."
+summary: "Qué es OSINT, cómo registra Wigle la ubicación de las redes wifi y mi prueba para localizar una vivienda a partir del nombre de su red."
 tags: [Ciberseguridad, Hacking]
 image: "./osint.webp"
 ---
 
-![](./osint.webp)
+![Portada: OSINT y redes wifi](./osint.webp)
 
 ## ¿Que es OSINT?
 
-OSINT (**O**pen **S**ource **INT**elligence), o inteligencia de fuentes libres, hace referencia al conjunto de técnicas y herramientas para la obtención de información que muchas veces, sin saberlo, está de forma pública. Si queréis explicaciones más extensas y mejores, podéis ir directamente [aquí](https://letmegooglethat.com/?q=que+es+osint). En este post, voy a ir al grano y es suficiente con saber que todas las empresas (y personas) somos susceptibles de tener información pública en internet. Sí, tú también.
+OSINT (**O**pen **S**ource **INT**elligence), o inteligencia de fuentes libres, hace referencia al conjunto de técnicas y herramientas para la obtención de información que muchas veces, sin saberlo, está de forma pública. Si queréis explicaciones más extensas y mejores, podéis ir directamente [a esta búsqueda sobre OSINT](https://letmegooglethat.com/?q=que+es+osint). En este post, voy a ir al grano y es suficiente con saber que todas las empresas (y personas) somos susceptibles de tener información pública en internet. Sí, tú también.
 
 ## ¿Quién utiliza OSINT?
 
@@ -20,7 +20,7 @@ Gobiernos, ejércitos, ciberdelincuentes, hackers, RRHH de esa empresa que te ac
 
 [Wigle](https://wigle.net) (**Wi**reless **G**eographic **L**ogging **E**ngine), es un portal donde hay registrada la ubicación, además de otra información, de puntos de acceso inalámbricos a lo largo de todo el mundo. Esta información ha sido y es recopilada por voluntarios y posteriormente representada de una forma amigable a los usuarios como se puede ver en la imagen inferior.
 
-![Imagen obtenida de https://wigle.net](./image-5.webp)
+![Mapa de Wigle con las redes wifi registradas en el norte de España (wigle.net)](./image-5.webp)
 
 El método de uso de esta aplicación es la siguiente:
 
@@ -40,7 +40,7 @@ A continuación, te dejo unas estadísticas sobre esta herramienta a 29 de dicie
 
 Como se puede ver en la imagen superior, en 20 años, el número de redes inalámbricas sin cifrar, ha pasado de ser más del 60% a convertirse en algo residual a partir del año 2018. **Buenas noticias**.
 
-Por otro lado, a día de hoy, el número de redes que utilizan un cifrado WPA2 esta cerca del 72%. El cifrado WPA3 apenas llega al 1% de adopción. Esto no es raro teniendo en cuenta que este último cifrado nació prácticamente enfermo, como podemos leer en este [enlace](https://www.xataka.com/seguridad/protocolo-seguridad-wpa3-para-redes-wifi-se-tambalea-tiene-grave-error-diseno).
+Por otro lado, a día de hoy, el número de redes que utilizan un cifrado WPA2 esta cerca del 72%. El cifrado WPA3 apenas llega al 1% de adopción. Esto no es raro teniendo en cuenta que este último cifrado nació prácticamente enfermo, como podemos leer en este [artículo de Xataka sobre WPA3](https://www.xataka.com/seguridad/protocolo-seguridad-wpa3-para-redes-wifi-se-tambalea-tiene-grave-error-diseno).
 
 Si queremos conocer un poco más la herramienta, en su apartado de [preguntas frecuentes](https://wigle.net/faq) podemos ver para que a que está destinado este proyecto.
 
@@ -50,7 +50,7 @@ Me he animado a tratar de localizar mi antigua vivienda a partir del nombre de l
 
 ![Snapshot de mi red Wifi en Vitoria-Gasteiz](./wi-fi-1.webp)
 
-Seguro que algunos conocíais esta herramienta, pero apuesto a que la mayoría, no. Hace varios años escuché una charla de Chema Alonso (dejo un [link](https://www.elladodelmal.com/2020/05/como-evitar-que-google-utilice-tu-red.html) más reciente a su blog) hablando de cómo Google, basándose en la intensidad de la señal de las redes inalámbricas que detectaba en los móviles Android, era capaz de triangular la posición de una persona en el globo terráqueo. Es decir, no importa que desactivemos el GPS del móvil o que no le demos permisos a una aplicación de nuestra ubicación. Simplemente, si quieren saber donde estás, lo sabrán igual.
+Seguro que algunos conocíais esta herramienta, pero apuesto a que la mayoría, no. Hace varios años escuché una charla de Chema Alonso (dejo un [enlace a Un informático en el lado del mal](https://www.elladodelmal.com/2020/05/como-evitar-que-google-utilice-tu-red.html) más reciente a su blog) hablando de cómo Google, basándose en la intensidad de la señal de las redes inalámbricas que detectaba en los móviles Android, era capaz de triangular la posición de una persona en el globo terráqueo. Es decir, no importa que desactivemos el GPS del móvil o que no le demos permisos a una aplicación de nuestra ubicación. Simplemente, si quieren saber donde estás, lo sabrán igual.
 
 Espero escribir pronto sobre nuevas herramientas de OSINT. Creo que puede ser una tirada de posts chula e interesante para aquellos que me leáis.
 

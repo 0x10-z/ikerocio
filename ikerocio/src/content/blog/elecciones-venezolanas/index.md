@@ -1,7 +1,7 @@
 ---
 title: "Patrón de datos sospechoso en las recientes elecciones venezolanas"
 date: 2024-08-02
-summary: "En este post, se analizan las curiosidades estadísticas de las elecciones venezolanas de 2024, destacando posibles indicadores de fraude. A continuación, se presenta una traducción y análisis de los puntos más relevantes, comparándolos con las elecciones españolas de 2016, 2019 y 2023."
+summary: "Análisis estadístico de los resultados de las elecciones venezolanas de 2024 y comparación con las españolas de 2016, 2019 y 2023."
 tags: [Actualidad]
 image: "./politics-maduro.webp"
 ---
@@ -93,4 +93,4 @@ Mientras tanto, no se podrá afirmar nada. Pero que no lo hayan hecho ya, da que
 
 A continuación se muestra una de las actas oficiales que se puede consultar en la web de la oposición así como el QR del que estamos hablando.
 
-![](./cedula-ejemplo.webp)
+![Ejemplo de acta de votación venezolana con código QR](./cedula-ejemplo.webp)

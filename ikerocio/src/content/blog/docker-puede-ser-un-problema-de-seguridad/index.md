@@ -1,12 +1,12 @@
 ---
 title: "Docker puede ser un problema de seguridad en tu sistema"
 date: 2022-02-13
-summary: "Docker puede ser un problema de seguridad cuando se ejecuta como Root. Esto permite a usuarios sin privilegios acceder a archivos protegidos de root a través de contenedores. Es importante configurarlo correctamente y concienciar sobre los riesgos."
+summary: "Por qué ejecutar Docker como root permite a un usuario sin privilegios leer archivos protegidos del sistema, y cómo evitarlo."
 tags: [Docker, Ciberseguridad, Hacking]
 image: "./docker.webp"
 ---
 
-![](./docker.webp)
+![Ballena de Docker rodeada de virus](./docker.webp)
 
 Docker nació (o mejor dicho, fue presentado al público) en la PyCon de 2013 en una charla titulada *"The future of Linux Containers"*. Recomiendo ver el video que aparece a continuación (son menos de 6 minutos) y disfrutar del hecho de que en la informática, estamos viviendo lo que en un futuro será la "historia del desarrollo de software".
 
@@ -24,7 +24,7 @@ Cuando instalamos Docker siguiendo el tutorial su [página oficial](https://docs
 
 Por romper una lanza a favor de ellos, en esa misma página podemos encontrar el cuadro a continuación.
 
-![](./image-23.webp)
+![Aviso de la documentación: el grupo docker otorga privilegios equivalentes a root](./image-23.webp)
 
 Y es que si, todos (o al menos yo alguna vez) solemos pasar por alto este tipo de mensajes si es que hemos llegado a verlos, porque en la mayoría de los blogs donde nos enseñan a instalar Docker en nuestro sistema directamente no nos previenen del riesgo de tener un usuario "sin privilegios" en el grupo de Docker. Además, "eso de Daemon Attack Surface a mi me suena a chino" 😎.
 
@@ -58,7 +58,7 @@ drwxr-xr-x 1 demo demo 204 Feb 13 21:00 demo
 -r-------- 1 root root  16 Feb 13 21:03 password.txt
 drwxr-xr-x 1 user user 614 Feb 13 19:53 user
 ```
-![](./image-24.webp)
+![Esquema de los permisos de archivos en Linux para usuario, grupo y otros](./image-24.webp)
 
 Si no conoces como funcionan los permisos de Linux no pasa nada, simplemente créete la siguiente afirmación de lo que ocurre.
 

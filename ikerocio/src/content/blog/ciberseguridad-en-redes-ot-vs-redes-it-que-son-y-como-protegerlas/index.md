@@ -1,12 +1,12 @@
 ---
 title: "Ciberseguridad en el mundo industrial. IT vs. OT."
 date: 2023-06-04
-summary: "La ciberseguridad en redes OT y redes IT presenta desafíos distintos. Las redes IT enfrentan mayores riesgos de ataques cibernéticos, mientras que las redes OT están expuestas a ataques físicos. En las redes IT, la confidencialidad es prioritaria, mientras que en las redes OT, la disponibilidad es clave. Implementar medidas de seguridad especializadas es fundamental para proteger ambas redes."
+summary: "En qué se diferencian las redes IT y OT, por qué una prioriza la confidencialidad y la otra la disponibilidad, y cómo proteger ambas en la industria."
 tags: [Ciberseguridad]
 image: "./IT-vs-OT_Featured.webp"
 ---
 
-![](./IT-vs-OT_Featured.webp)
+![Portada: IT vs OT, ¿cuál es la diferencia?](./IT-vs-OT_Featured.webp)
 
 La ciberseguridad es indispensable en la era digital, especialmente en los entornos de producción industrial. Dentro de estos entornos, se pueden encontrar dos tipos de redes con características muy distintivas: las redes **OT** y las redes **IT**. A continuación, profundizaremos en estas diferencias desde la perspectiva de la ciberseguridad.
 
@@ -31,7 +31,7 @@ Las redes **IT** (Information Technologies) son redes de información que permit
 
 ## **Riesgos y desafíos de la ciberseguridad en redes OT vs redes IT**
 
-![](./ITvsOT.webp)
+![Prioridades en IT y OT: en IT manda la confidencialidad y en OT la disponibilidad](./ITvsOT.webp)
 
 > ⚠️Los riesgos y desafíos de la ciberseguridad son muy distintos en cada tipo de red.
 

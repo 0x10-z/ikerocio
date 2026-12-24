@@ -17,7 +17,7 @@ const top = Math.min(...index.map((h) => h.depth))
 const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200))
 const og = image && (await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 })).src
 ---
-<Base title={title} description={summary} image={og} article={{ date, updated }} noindex={draft}>
+<Base title={title} description={summary} image={og} article={{ date, updated, tags }} noindex={draft}>
   <article class="wrap narrow">
     <header class="post-head">
       <h1>{title}</h1>

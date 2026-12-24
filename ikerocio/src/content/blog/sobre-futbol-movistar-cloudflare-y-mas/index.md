@@ -1,7 +1,7 @@
 ---
 title: "Sobre fútbol, Movistar, Cloudflare y VPNs"
 date: 2025-02-12
-summary: "Movistar y otros ISPs están bloqueando servidores de Cloudflare para evitar la piratería del fútbol, pero el impacto es desproporcionado y afecta a servicios legales. LaLiga pide, pero los ISPs obedecen sin cuestionar. Y justo cuando el gobierno adquiere parte de Telefónica, todo esto se vuelve aún más sospechoso."
+summary: "Movistar y otros operadores bloquean servidores de Cloudflare para frenar la piratería del fútbol, y de paso tumban servicios legales."
 tags: [Actualidad]
 image: "./portada.webp"
 ---

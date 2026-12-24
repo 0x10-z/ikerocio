@@ -1,12 +1,12 @@
 ---
 title: "CTF - Jeeves WriteUp"
 date: 2022-02-12
-summary: "Reto CTF que consiste en buscar vulnerabilidades en una máquina Windows. Se exploran puertos, se encuentra una vulnerabilidad en Jenkins y se logra obtener acceso de administrador. La flag se encuentra en un stream de datos oculto."
+summary: "Resolución de Jeeves en Hack The Box: acceso a Windows a través de Jenkins, escalada a administrador y una flag oculta en un stream de datos."
 tags: [CTF, Hacking, Windows]
 image: "./Jeeves.webp"
 ---
 
-![](./Jeeves.webp)
+![Ficha de la máquina Jeeves de Hack The Box: Windows, dificultad media](./Jeeves.webp)
 
 Escaneamos puertos con NMAP y ejecutamos un análisis más exhaustivo sobre los puertos abiertos. Omitiré la información no relevante.
 
@@ -42,7 +42,7 @@ SMB         10.10.10.63     445    JEEVES           [*] Windows 10 Pro 10586 x64
 ```
 Estamos ante una máquina Win10 x64 y SMB no está firmado. Esto lo hace potencialmente vulnerable a un ataque de tipo PassTheHash. Continuamos investigando. Entrando en la web y aparece la siguiente imagen.
 
-![](./image-17.webp)
+![Página del buscador Ask Jeeves](./image-17.webp)
 
 Cuando buscas algo, siempre sale la misma ventana de error que no es un error como tal, es un archivo png. No parece que se esté ejecutando nada.
 
@@ -64,17 +64,17 @@ ID           Response   Lines    Word       Chars       Payload
 ```
 Accedo a la URL y encuentro un Jenkins de v2.87.
 
-![](./image-18.webp)
+![Panel de Jenkins sin tareas creadas](./image-18.webp)
 
 Encontramos una [vulnerabilidad](https://cxsecurity.com/issue/WLB-2019020120) con el pipeline de Jenkins para esa versión. Hacemos una prueba rápida colocando un comando en la ventana de configuración del pipeline.
 
-![](./image-19.webp)
+![Script de pipeline en Jenkins que ejecuta un ping con PowerShell](./image-19.webp)
 
 *Es importante seleccionar el Sandbox de Groovy que es quien tiene la vulnerabilidad*.
 
 Ponemos en escucha *tcpdump* y vemos si hay respuesta cuando ejecutamos el pipeline.
 
-![](./image-20.webp)
+![tcpdump muestra los ping que llegan desde jeeves.htb](./image-20.webp)
 
 Se acontece la vulnerabilidad. Modificamos el script de arriba para que nos entable una reverse shell.
 
@@ -122,7 +122,7 @@ Ponemos un servidor en nuestro equipo que acepte la descarga del script y en otr
 
 Ejecutamos el pipeline en Jenkins.
 
-![](./image-21.webp)
+![Pipeline de prueba ejecutado correctamente en Jenkins](./image-21.webp)
 
 Recibimos la consola de nuestro lado.
 
@@ -171,7 +171,7 @@ CEH:mooxxxxx
 ```
 Parece que los resultados han sido positivos. Usamos la contraseña para abrir el archivo *kdbx* en un cliente de KeePass como [KeePassXC](https://keepassxc.org/).
 
-![](./image-22.webp)
+![Base de datos CEH.kdbx abierta en KeePassXC con las credenciales guardadas](./image-22.webp)
 
 La entrada seleccionada en la imagen contiene una contraseña que parece ser un hash [NTLM](https://security.stackexchange.com/questions/161889/understanding-windows-local-password-hashes-ntlm) del usuario administrador. Validamos el hash con *crackmapexec*.
 
@@ -206,7 +206,7 @@ En el escritorio encontramos un archivo que nos dice que lo que buscamos está e
 C:\Users\Administrator\Desktop type hm.txt
 The flag is elsewhere.  Look deeper.
 ```
-NTFS tiene la posibilidad de almacenar la información en distintos streams de datos. Se puede encontrar más información [aquí](https://www.deepinstinct.com/blog/the-abuse-of-alternate-data-stream-hasnt-disappeared). Para enumerar todos los archivos/streams de archivos se emplea el parámetro /r.
+NTFS tiene la posibilidad de almacenar la información en distintos streams de datos. Se puede encontrar más información [en este artículo sobre Alternate Data Streams](https://www.deepinstinct.com/blog/the-abuse-of-alternate-data-stream-hasnt-disappeared). Para enumerar todos los archivos/streams de archivos se emplea el parámetro /r.
 
 Después, invocamos el comando [more](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/more) de Powershell para ver el siguiente stream de información. 
 

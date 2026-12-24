@@ -5,8 +5,22 @@ import { getPosts, getTags, tagSlug } from '../../lib/blog'
 
 const posts = await getPosts()
 const tags = await getTags()
+const schema = [
+  {
+    '@type': 'Blog',
+    name: 'Blog de Iker Ocio',
+    url: new URL('/blog', Astro.site).href,
+    inLanguage: 'es',
+    blogPost: posts.map(({ id, data }) => ({
+      '@type': 'BlogPosting',
+      headline: data.title,
+      url: new URL(`/blog/${id}`, Astro.site).href,
+      datePublished: data.date.toISOString(),
+    })),
+  },
+]
 ---
-<Base title="Blog" description="A veces escribo sobre hacking, tecnología y curiosidades.">
+<Base title="Blog de ciberseguridad y desarrollo" description="Blog de Iker Ocio sobre ciberseguridad, hacking y desarrollo de software: writeups de CTF, Docker, .NET y casos reales de phishing." schema={schema}>
   <section class="wrap narrow">
     <h1>Blog</h1>
     <p class="lead">A veces escribo sobre hacking, tecnología y curiosidades.</p>

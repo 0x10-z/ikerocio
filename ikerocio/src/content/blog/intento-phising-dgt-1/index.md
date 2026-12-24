@@ -1,14 +1,14 @@
 ---
 title: "Intento de Phishing con la DGT"
 date: 2024-09-07
-summary: "En este post, analizo en detalle un intento de phishing utilizando como señuelo la Dirección General de Tráfico (DGT) de España. Describo el proceso de investigación, cómo se logró evadir medidas de seguridad, y ofrezco consejos prácticos para evitar caer en este tipo de estafas."
+summary: "Análisis de un SMS de phishing que suplanta a la DGT: cómo funciona la web falsa, cómo esquiva las medidas de seguridad y cómo evitar caer."
 tags: [Phishing, Ciberseguridad]
 image: "./phishing-2.webp"
 ---
 
 Este verano, hace unos días, recibí el siguiente SMS, que no me sorprendió del todo, ya que había utilizado el coche en varias ocasiones y podía haber recibido alguna multa.
 
-![](./phishing-1.webp)
+![SMS fraudulento que se hace pasar por la DGT y reclama el pago de una multa](./phishing-1.webp)
 
 A pesar de que parecía una multa legítima de la DGT, ciertos elementos despertaron mis sospechas. Aquí están las razones principales por las que decidí investigarlo más a fondo:
 
@@ -20,11 +20,11 @@ A pesar de que parecía una multa legítima de la DGT, ciertos elementos despert
 
 Al acceder a la web desde el móvil, la página aparentaba ser de la DGT.
 
-![](./phishing-2.webp)
+![Web falsa de la DGT en el móvil con un botón para pagar la multa](./phishing-2.webp)
 
 Sin embargo, al acceder desde un PC, la web nos redirigió a un periódico francés.
 
-![](./phishing-3.webp)
+![El enlace abierto desde un ordenador lleva al periódico Mediapart](./phishing-3.webp)
 
 Es probable que el servidor esté verificando el user-agent del navegador, y al detectar un PC, redirija al usuario a otro sitio para evitar la detección del phishing.
 
@@ -36,17 +36,17 @@ De todos modos, utilizando **Burp Suite**, logramos evadir esta medida de seguri
 Mozilla/5.0 (iPhone; CPU iPhone OS 15_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.5 Mobile/15E148 Safari/604.1
 ```
 
-![](./phishing-4.webp)
+![Regla de Burp que cambia el User-Agent por el de un iPhone](./phishing-4.webp)
 
 De esta manera, durante la investigación, podemos acceder al contenido de la estafa.
 
-![](./phishing-5.webp)
+![Web falsa de la DGT vista en el ordenador tras cambiar el User-Agent](./phishing-5.webp)
 
 ## Iniciando el formulario
 
 Procedemos a iniciar el formulario.
 
-![](./phishing-6.webp)
+![Formulario falso que pide los datos personales para pagar la multa](./phishing-6.webp)
 
 Introducimos datos personales ficticios. **Es importante recalcar que nunca deben usarse datos reales** de nadie, ya que podrías meter en problemas a familiares o amigos.
 
@@ -54,17 +54,17 @@ A continuación, ingresamos los datos de una tarjeta de crédito inventada.
 
 Este phishing está un poco más trabajado, ya que verifica que el número de tarjeta sea válido. Existen webs/APIs que permiten realizar estas verificaciones.
 
-![](./phishing-7.webp)
+![Validador de tarjetas que marca el número como no válido](./phishing-7.webp)
 
 Para continuar, utilizamos páginas que generan números ficticios de tarjetas de crédito capaces de pasar estos checks.
 
-![](./phishing-8.webp)
+![Generador de números de tarjeta de prueba](./phishing-8.webp)
 
-![](./phishing-9.webp)
+![Formulario falso que pide los datos de la tarjeta de crédito](./phishing-9.webp)
 
 Utilizamos un número de teléfono temporal por si recibíamos algún SMS, pero no se recibió ninguno.
 
-![](./phishing-10.webp)
+![Formulario falso que pide el código recibido por SMS](./phishing-10.webp)
 
 Utilizando cualquier código aleatorio tampoco se conseguía nada.
 

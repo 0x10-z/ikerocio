@@ -1,16 +1,16 @@
 ---
 title: "Symfonos 1 y 2 - Write Up"
 date: 2023-01-15
-summary: "La máquina Symfonos 1 es un reto CTF que consiste en aprovechar diversas vulnerabilidades como smbmap, Path Hijacking, Log Poisoning, y una vulnerabilidad de FTP y LibreNMS para lograr obtener acceso a la máquina y escalar privilegios."
+summary: "Resolución de Symfonos 1 y 2: SMB, Log Poisoning, Path Hijacking, pivoting con chisel y explotación de LibreNMS para escalar privilegios."
 tags: [CTF, Hacking]
 image: "./Symfonos-1.webp"
 ---
 
-![](./Symfonos-1.webp)
+![Pintura mitológica con guerreros y caballos, portada de Symfonos](./Symfonos-1.webp)
 
 Máquinas **easy** y **medium**, donde aprovechamos la técnica del **pivoting** para saltar entre ellas y llegar a la prueba final. Enumeramos mucho, nos aprovechamos de **smbmap**, un plugin de mail de Wordpress, **Log Poisoning**, **Path Hijacking**, vulnerabilidad de **FTP**, **BruteForce** del archivo shadow, LibreNMS vulnerable y posibilidad de ejecutar MySQL como sudo.
 
-![](./Symfonos-Network.svg)
+![Esquema de red: atacante, Symfonos 1 y Symfonos 2](./Symfonos-Network.svg)
 
 ## Symfonos 1
 
@@ -143,7 +143,7 @@ El tercer punto parece un directorio o una ruta. Si accedo por Firefox a la web 
 ```
 192.168.1.140    symfonos.local
 ```
-![](./Helios-Wordpress.webp)
+![WordPress de Helios con la entrada Hello world!](./Helios-Wordpress.webp)
 
 A partir de aquí podríamos utilizar **WpScan**, pero vamos a intentar enumerar posibles plugins que pueda tener instalados y buscar vulnerabilidades en ellos.
 
@@ -316,7 +316,7 @@ Ahí está el host 10.10.10.3 correspondiente a Symfonos 2. A partir de aquí po
 
 El procedimiento a continuación es entablar una comunicación desde nuestro equipo atacante, a la red *10.10.10.0/24* pasando por la máquina **Symfonos 1**.
 
-![](./Symfonos-Proxychains.svg)
+![Esquema de red del pivoting con Proxychains, chisel y SOCKS5](./Symfonos-Proxychains.svg)
 
 ### Entablamos la comunicación
 
@@ -507,11 +507,11 @@ proxychains ssh -L 8080:127.0.0.1:8080 aeolus@10.10.10.3
 ```
 Una vez hecho esto, abrimos **firefox** y accedemos a [*http://localhost:8080*](http://localhost:8080).
 
-![](./LibreNMS.webp)
+![Formulario de inicio de sesión de LibreNMS](./LibreNMS.webp)
 
 Dado que tenemos las credenciales del usuario **aeolus**, vamos a ver si podemos reutilizarlas en esta ventana de login.
 
-![](./LibreNMS-Logged.webp)
+![Panel de LibreNMS tras iniciar sesión](./LibreNMS-Logged.webp)
 
 Una vez dentro, buscamos alguna vulnerabilidad en este **CMS**.
 

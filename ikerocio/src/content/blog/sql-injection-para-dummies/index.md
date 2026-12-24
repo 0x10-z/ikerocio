@@ -1,16 +1,16 @@
 ---
 title: "SQL Injection para Dummies"
 date: 2022-01-30
-summary: "En este post hablo sobre la técnica de SQL Injection, un tipo de ciberataque que se aprovecha de las vulnerabilidades de sistemas que utilizan bases de datos. Exploro cómo un hacker puede insertar código malicioso en un formulario y tener acceso a información protegida. También proporciono enlaces para prevenir estas vulnerabilidades en diferentes lenguajes de programación."
+summary: "Qué es una inyección SQL, cómo se cuela código malicioso en un formulario y cómo prevenirla en distintos lenguajes de programación."
 tags: [Hacking, Ciberseguridad]
 image: "./sqlinjection2.webp"
 ---
 
-![](./sqlinjection2.webp)
+![Ilustración de una jeringuilla pinchando una base de datos: SQL Injection](./sqlinjection2.webp)
 
 En este post vamos a hablar de SQL Injection o inyección SQL, para los más hispanohablantes.
 
-Antes de nada, si estás muy perdido, vamos a explicar qué es SQL o Structured Query Language. SQL se utiliza para que, los desarrolladores de software en su mayoría, nos comuniquemos con las diferentes bases de datos dentro de nuestro código. Es un lenguaje estándar para sistemas de bases de datos relaciones. Te dejo un [link](https://es.wikipedia.org/wiki/SQL) a Wikipedia y otro a la web de [INCIBE](https://www.incibe.es/protege-tu-empresa/blog/ataques-inyeccion-sql-amenaza-tu-web) (Instituto Nacional de CIBErseguridad) por si tienes más curiosidad.
+Antes de nada, si estás muy perdido, vamos a explicar qué es SQL o Structured Query Language. SQL se utiliza para que, los desarrolladores de software en su mayoría, nos comuniquemos con las diferentes bases de datos dentro de nuestro código. Es un lenguaje estándar para sistemas de bases de datos relaciones. Te dejo un [enlace sobre SQL](https://es.wikipedia.org/wiki/SQL) a Wikipedia y otro a la web de [INCIBE](https://www.incibe.es/protege-tu-empresa/blog/ataques-inyeccion-sql-amenaza-tu-web) (Instituto Nacional de CIBErseguridad) por si tienes más curiosidad.
 
 Después de esta breve introducción, al lío.
 
@@ -50,7 +50,7 @@ docker-compose -f flask-sqlinjection-vulnerable/docker-compose.yml up
 ```
 Abre un navegador, entra a http://127.0.0.1 y extrae toda la información que puedas, como se ve a continuación.
 
-![](./ezgif.com-gif-maker.webp)
+![Web de prueba con un formulario vulnerable y varias inyecciones SQL de ejemplo](./ezgif.com-gif-maker.webp)
 
 La mayoría de las plataformas están exentas de este tipo de vulnerabilidades, aunque siempre aparecen casos nuevos que necesitan ser parcheados.
 

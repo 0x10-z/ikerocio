@@ -1,7 +1,7 @@
 ---
 title: "Cómo recuperar archivos en un sistema Windows con línea de comandos"
 date: 2024-10-20
-summary: "En este post, aprenderás cómo recuperar archivos borrados de un USB formateado utilizando la herramienta nativa de Windows File Recovery. Incluye una guía paso a paso para instalar la herramienta, ejecutar comandos de recuperación, y resolver problemas comunes. También se discuten modos avanzados y alternativas gráficas para usuarios menos familiarizados con la línea de comandos."
+summary: "Guía paso a paso para recuperar archivos borrados de un USB formateado con Windows File Recovery (winfr), con sus modos avanzados y alternativas gráficas."
 tags: [Windows]
 image: "./como-recuperar-winfr.webp"
 ---
@@ -20,7 +20,7 @@ En este post, te guiaremos paso a paso para recuperar archivos de un USB que ha 
 
 Primero, añadimos algunas fotos a un dispositivo USB con el que vamos a realizar la demostración.
 
-![Imagen del USB](./1.webp)
+![Explorador de Windows con tres imágenes guardadas en la unidad USB](./1.webp)
 
 Forzamos un formateo de la unidad E: para proceder a intentar recuperar los archivos formateados.
 
@@ -89,7 +89,7 @@ Esta herramienta está disponible para Windows 10, versión 19041.0 o superior. 
 
 ## Herramientas Alternativas
 
-Existen otras herramientas de recuperación de archivos, como **Recuva** (dejo un [post](https://www.iortizdezarate.com/blog/recuperando-un-usb-que-pide-formatear) muy interesante al respecto), pero Windows File Recovery tiene la ventaja de ser una solución nativa y gratuita para los usuarios de Windows.
+Existen otras herramientas de recuperación de archivos, como **Recuva** (dejo un [post sobre recuperar un USB que pide formatear](https://www.iortizdezarate.com/blog/recuperando-un-usb-que-pide-formatear) muy interesante al respecto), pero Windows File Recovery tiene la ventaja de ser una solución nativa y gratuita para los usuarios de Windows.
 
 ### No pude recuperar el archivo, ¿y ahora qué?
 

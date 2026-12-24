@@ -1,7 +1,7 @@
 ---
 title: "Reflexiones sobre ser ingeniero de software"
 date: 2025-06-22
-summary: "Ideas y aprendizajes que he acumulado a lo largo del tiempo como ingeniero de software. Desde cómo pensamos, colaboramos y decidimos, hasta cómo escribimos, cuestionamos y crecemos como profesionales técnicos."
+summary: "Lo que he aprendido como ingeniero de software: cómo pensamos, colaboramos, decidimos, escribimos código y crecemos como profesionales."
 tags: [Desarrollo de software]
 image: "./banner.webp"
 ---

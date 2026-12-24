@@ -1,12 +1,12 @@
 ---
 title: "CTF - Horizontall WriteUp"
 date: 2022-02-09
-summary: "En este reto CTF se escanean todos los puertos disponibles con NMAP y se encuentran los puertos 80 y 22 abiertos. Al acceder a una URL, se descubre una SPA de VueJS. Mediante el uso de herramientas de desarrollo, se encuentran archivos Vue que llaman a una API. Se descubre un subdominio interesante y se realiza fuzzing contra él. Se encuentra una ruta de administración de Strapi y se explota una vulnerabilidad para resetear la contraseña de un usuario válido. Se ejecuta un script de RCE y se obtiene una reverse shell. Se escala privilegios en la máquina y se encuentra un puerto oculto en el localhost. Se utiliza un exploit de Laravel para obtener una reverse shell como usuario root. Se obtiene la flag del sistema."
+summary: "Resolución de Horizontall en Hack The Box: subdominio oculto, ejecución remota de código en Strapi y escalada a root con un exploit de Laravel."
 tags: [CTF, Hacking]
 image: "./Screenshot_1-1.webp"
 ---
 
-![](./Screenshot_1-1.webp)
+![Ficha de la máquina Horizontall de Hack The Box: Linux, dificultad fácil](./Screenshot_1-1.webp)
 
 Hago un escaneo de puertos todos los puertos disponibles con NMAP.
 
@@ -16,11 +16,11 @@ nmap -p- -sS -T5 --open -vvv 10.10.11.105 -oG allPorts
 ```
 Me devuelve los puertos 80 y 22 como abiertos y abro en un navegador la siguiente url http://10.10.11.105.
 
-![](./image.webp)
+![Página principal de la web de Horizontall](./image.webp)
 
 Percibo que me encuentro ante una SPA hecha en VueJS. En un inicio, el código fuente de la web está oculto puesto que se carga posteriormente cuando el navegador interpreta Javascript. Utilizando el devtools de Firefox, encuentro los archivos Vue que llaman a la API para recuperar la información.
 
-![](./Screenshot_2-1.webp)
+![Código de App.vue en las herramientas de desarrollo con la URL de la API api-prod.horizontall.htb](./Screenshot_2-1.webp)
 
 El subdominio que aparece reflejado lo introduzco en mi /etc/hosts con el fin de poder resolver dicha dirección en caso de encontrarme con un virtual hosting.
 
@@ -58,13 +58,13 @@ ID           Response   Lines    Word       Chars       Payload
 ```
 Encuentro una ruta interesante en /admin. En ella, aparece un formulario de login de una plataforma denominada Strapi.
 
-![](./image-3.webp)
+![Formulario de inicio de sesión de Strapi](./image-3.webp)
 
 Buscando un poco encuentro la siguiente [vulnerabilidad](https://www.exploit-db.com/exploits/50237) que nos permite resetear la contraseña del usuario. Analizando el script, veo que accediendo a la ruta http://api-prod.horizontall.htb/admin/strapiVersion puedo ver la versión del CMS que está detrás. Eso me sirve para confirmar que la versión *3.0.0-beta.17.4* es vulnerable. Aun así, necesito un usuario válido para poder emplear el script.
 
 Si rellenamos el formulario de "olvidó su contraseña", observamos que hay una fuga de información que no debería existir. **Este tipo de formularios no deberían dar pistas sobre que usuarios existen o cuáles no.**
 
-![](./image-5.webp)
+![Strapi avisa de que el email no existe al recuperar la contraseña](./image-5.webp)
 
 Probamos con admin@horizontall.htb y vemos que no pone nada, por lo que asumimos que ese usuario **SI** existe.
 
@@ -78,7 +78,7 @@ Añadimos en el script los campos acordes a nuestro entorno y ejecutamos.
 [*] Setting new password
 [+] New password 'admin' set for user admin@horizontall.htb
 ```
-De esta forma, hemos modificado la contraseña y podemos ejecutar otro tipo de vulnerabilidades que requieren de autenticación previa. Podemos encontrar una vulnerabilidad de ese tipo [aquí](https://www.exploit-db.com/exploits/50239). Nos ponemos en escucha en el puerto 443 con netcat. 
+De esta forma, hemos modificado la contraseña y podemos ejecutar otro tipo de vulnerabilidades que requieren de autenticación previa. Podemos encontrar una vulnerabilidad de ese tipo [en Exploit-DB](https://www.exploit-db.com/exploits/50239). Nos ponemos en escucha en el puerto 443 con netcat. 
 
 
 ```
@@ -119,7 +119,7 @@ Con un curl, vemos que es una CMS de Laravel. Creamos una clave ssh para poder c
 ```
 ssh -L 80:127.0.0.1:8000 -i strapi_id_rsa strapi@10.10.11.105
 ```
-![](./image-6.webp)
+![Página de bienvenida de Laravel 8 en localhost](./image-6.webp)
 
 Navegando un poco, encontramos un [exploit](https://www.exploit-db.com/exploits/49424) de la versión de Laravel que está siendo ejecutada en la máquina. Comprobamos que funciona con un 'whoami'.
 

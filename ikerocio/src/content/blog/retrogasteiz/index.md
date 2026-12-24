@@ -1,12 +1,12 @@
 ---
 title: "Retrogasteiz: Innovación y Tradición en la Visualización de Archivos Históricos de Álava"
 date: 2023-08-03
-summary: "Retrogasteiz es una aplicación web que utiliza tecnologías de inteligencia artificial para explorar el archivo fotográfico de Álava. Ofrece búsquedas simplificadas, reconocimiento facial, coloración de imágenes y comparación de versiones en blanco y negro. Aunque presenta desafíos de carga y navegación, representa una nueva forma de interactuar y disfrutar del pasado de Álava."
+summary: "Cómo creé Retrogasteiz, una web que usa inteligencia artificial para explorar el archivo fotográfico de Álava: caras, color y búsquedas."
 tags: [Proyectos personales]
 image: "./poster.webp"
 ---
 
-![](./poster.webp)
+![Retrogasteiz detecta las caras de una fotografía antigua del Chupinazo](./poster.webp)
 
 [Retrogasteiz.com](https://retrogasteiz.com) ha sido un experimento personal inspirado por las obras originales de [Jaime Gómez-Obregón](https://jaime.gomezobregon.com/) en [Retrosantander](https://retrosantander.com/) y [Retrogipuzkoa](https://retrogipuzkoa.com/). Actualmente tiene más de 100.000 imágenes del Archivo de Álava aunque solo están publicadas aquellas imágenes que se han podido catalogar entre los años 1818 y 1990. Estas imágenes han sido digitalizadas por la [Diputación Foral de Álava - Araba Foru Aldundia](https://photo.araba.eus/s/photoaraba) y se han publicado bajo la licencia abierta [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) en https://photo.araba.eus por la misma entidad.
 

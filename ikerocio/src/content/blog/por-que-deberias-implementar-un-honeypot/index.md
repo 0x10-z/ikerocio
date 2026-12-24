@@ -1,14 +1,14 @@
 ---
 title: "Por qué deberías implementar uno o varios servidores honeypots en la red empresarial"
 date: 2024-10-12
-summary: "Exploramos las ventajas de instalar honeypots en la red interna de una empresa sin avisar a los empleados, con ejemplos prácticos de honeypots usando Docker y cómo automatizar alertas por email para detectar actividad sospechosa."
+summary: "Ventajas de instalar honeypots en la red interna de una empresa, con ejemplos en Docker y alertas por email ante actividad sospechosa."
 tags: [Ciberseguridad, Docker]
 image: "./banner-honeypot.webp"
 ---
 
 ## Por qué deberías implementar uno o varios honeypots en la red empresarial
 
-![./honeypot-network.webp](./honeypot-network.webp)
+![Ilustración de un honeypot en el centro de una red de ordenadores](./honeypot-network.webp)
 
 ### Introducción
 
@@ -45,7 +45,7 @@ Existen varios frameworks prefabricados que puedes instalar con Docker y en cues
 
 A continuación, tienes una imagen de un panel de control de Kibana ofrecido por uno de estos frameworks de Docker:
 
-![./tpot.webp](./tpot.webp)
+![Panel de T-Pot con los ataques recibidos por cada honeypot](./tpot.webp)
 
 1. **Cowrie**: Un honeypot de SSH y Telnet que simula una shell vulnerable. Es útil para detectar intentos de acceso no autorizado a través de estos protocolos.
 

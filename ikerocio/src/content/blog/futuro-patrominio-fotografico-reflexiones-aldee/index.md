@@ -1,7 +1,7 @@
 ---
 title: "El Futuro del Patrimonio Fotográfico: Reflexiones de una Jornada de ALDEE"
 date: 2023-12-03
-summary: "Participé en un evento de ALDEE sobre la gestión de patrimonio fotográfico, debatiendo la conservación, acceso y sostenibilidad en un entorno de colaboración público-ciudadana."
+summary: "Reflexiones de una jornada de ALDEE sobre patrimonio fotográfico: conservación, acceso y colaboración entre instituciones y ciudadanía."
 tags: [Proyectos personales]
 image: "./todos.webp"
 ---

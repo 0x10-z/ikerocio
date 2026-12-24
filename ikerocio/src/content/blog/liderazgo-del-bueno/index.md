@@ -1,7 +1,7 @@
 ---
 title: "Liderazgo Ascendente: Más Allá del Rol Tradicional del Jefe"
 date: 2024-08-27
-summary: "Este post explora el concepto de \"liderazgo ascendente\", un enfoque donde los ingenieros y miembros del equipo de desarrollo asumen la responsabilidad de proponer y defender ideas, incluso ante sus superiores. No se trata solo de ejecutar órdenes, sino de aportar conocimientos y soluciones que mejoren el proyecto. El liderazgo ascendente implica también asumir la responsabilidad por las decisiones impulsadas, garantizando que se tomen con la mayor información y compromiso posible. En un entorno colaborativo, todos tienen algo valioso que aportar, independientemente de su posición en la jerarquía."
+summary: "Qué es el liderazgo ascendente: proponer y defender ideas ante tus superiores, y asumir la responsabilidad de las decisiones que impulsas."
 tags: [Desarrollo de software]
 image: "./la-bonillista.webp"
 ---
@@ -10,7 +10,7 @@ Este fin de semana, mientras revisaba una de las pocas newsletters a las que est
 
 El post de esta semana no se limita a los clichés habituales sobre lo que hace a un buen líder; en cambio, profundiza en un concepto que, aunque puede parecer poco convencional, resulta esencial para la evolución y el éxito de cualquier equipo: el liderazgo ascendente.
 
-![./lider-jefe.webp](./lider-jefe.webp)
+![El jefe va subido en el carro de la empresa y el líder tira de él con su equipo](./lider-jefe.webp)
 
 Este concepto resuena profundamente conmigo, ya que, sin darme cuenta, es algo que he estado practicando durante mucho tiempo. En mi día a día como ingeniero, he aprendido que **no solo se me paga por lo que hago, sino también por lo que sé**. Mi experiencia y conocimiento me han llevado a cuestionar las decisiones que, a mi juicio, podrían beneficiarse de un enfoque diferente, incluso si eso significa desafiar el status quo. A veces, esto requiere una cierta dosis de insistencia, pero lo hago con la convicción de que es mi deber comunicarlo, tanto a mis compañeros como, en ocasiones, a mis superiores.
 

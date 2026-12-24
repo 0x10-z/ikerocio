@@ -1,12 +1,12 @@
 ---
 title: "CTF - Antique WriteUp"
 date: 2022-01-30
-summary: "En mi último post, me enfrento al reto CTF de HackTheBox llamado \"Antique\". A través de un escaneo de puertos, descubro un servicio de gestión de impresoras HP vulnerable. Aprovechando esta vulnerabilidad, consigo acceso al sistema y escalo privilegios para obtener el flag final. Este reto destaca por su simplicidad y la necesidad de investigar el funcionamiento de scripts de Metasploit."
+summary: "Resolución de la máquina Antique de Hack The Box: de un servicio de impresoras HP vulnerable a la escalada de privilegios para leer la flag."
 tags: [CTF, Hacking]
 image: "./Screenshot_1-1.webp"
 ---
 
-![](./Screenshot_1-1.webp)
+![Ficha de la máquina Antique de Hack The Box: Linux, dificultad fácil](./Screenshot_1-1.webp)
 
 Me estreno con este post donde me pongo en la piel de un pentester o Hacker (que mola más) y trato de conseguir acceso a una de las máquinas de [HackTheBox](https://app.hackthebox.com/). Este tipo de pruebas se denominan Capture The Flag, que básicamente consiste en:
 
@@ -17,7 +17,7 @@ De este modo, introduces el flag en la plataforma y demuestras que has conseguid
 
 En cualquier caso, vamos al lío. Las fases de un trabajo de este tipo son las siguientes:
 
-![](./fases-proyecto-pentesting-768x478.webp)
+![Fases de un pentesting: reconocimiento, análisis de vulnerabilidades, explotación, escalada de privilegios e informe](./fases-proyecto-pentesting-768x478.webp)
 
 Si bien es cierto que no es un trabajo totalmente lineal y que en cada uno de los momentos debes continuar enumerando dispositivos, analizando vulnerabilidades nuevas que te vas encontrando... podemos resumirlo del siguiente modo:
 
@@ -105,7 +105,7 @@ Password: 1234
 Invalid password
 Connection closed by foreign host.
 ```
-Parece que hay un servicio de gestión de impresoras HP respondiendo, pero no desconocemos la contraseña. Navegando por internet, hayamos el siguiente [post](https://www.exploit-db.com/exploits/22319) donde explican algunos problemas con este servicio. Lanzamos el siguiente comando y tratamos de ver la respuesta.
+Parece que hay un servicio de gestión de impresoras HP respondiendo, pero no desconocemos la contraseña. Navegando por internet, hayamos el siguiente [post de Exploit-DB](https://www.exploit-db.com/exploits/22319) donde explican algunos problemas con este servicio. Lanzamos el siguiente comando y tratamos de ver la respuesta.
 
 
 ```
@@ -208,7 +208,7 @@ lp@antique:~$ ./chisel client 10.10.14.16:8000 R:631:127.0.0.1:631
 ```
 Abrimos un navegador desde nuestro sistema et voilà.
 
-![](./Screenshot_2.webp)
+![Página de inicio de CUPS 1.6.1 en el puerto 631 de localhost](./Screenshot_2.webp)
 
 Lo siguiente que podemos hacer es buscar vulnerabilidades para la versión 1.6.1 de CUPS. Y nos encontramos ante la siguiente [vulnerabilidad](https://www.rapid7.com/db/modules/post/multi/escalate/cups_root_file_read/) y el siguiente [exploit](https://www.infosecmatter.com/metasploit-module-library/?mm=post/multi/escalate/cups_root_file_read). Es un post de un script de Metasploit que en principio lo vamos a utilizar para entender que hace. Generalmente, estos scripts hacen tareas muy simples y es interesante examinarlos para aprender más aún de ellos. En este caso, la vulnerabilidad se basa en un problema dentro del módulo de administraciónver archivo de registro de error en CUPS. 
 
@@ -227,7 +227,7 @@ lp@antique:~$ cupsctl ErrorLog="/root/root.txt"
 ```
 Nos aseguramos que seguimos manteniendo el túnel de Chisel activo y vamos al navegador para revisar el módulo de error de CUPS.
 
-![](./Screenshot_3-1.webp)
+![Flag leída desde el registro de errores de CUPS en el navegador, parcialmente tapada](./Screenshot_3-1.webp)
 
 Ahí está el flag de root. He tenido que recargar la página asegurándome de no cachear la respuesta, ya que al principio no era capaz de ver el resultado. Con esto finalizamos la máquina.
 

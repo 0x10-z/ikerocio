@@ -1,16 +1,16 @@
 ---
 title: "Review del eJPT en 2022"
 date: 2022-02-27
-summary: "Recientemente obtuve la certificación eJPT, una de las certificaciones más reconocidas en el pentesting. El examen consta de 20 preguntas tipo test y se centra en ataques a redes y vulnerabilidades. Es recomendable para aquellos que deseen adentrarse en el mundo de la ciberseguridad."
+summary: "Mi experiencia con la certificación eJPT de pentesting: cómo es el examen de 20 preguntas, qué se evalúa y para quién la recomiendo."
 tags: [Hacking]
 image: "./carbon.webp"
 ---
 
-![](./carbon.webp)
+![Terminal con el texto eJPT Exam Review 2022](./carbon.webp)
 
 Hace unos días me presenté al examen para obtener la certificación del [**eJPT**](https://elearnsecurity.com/product/ejpt-certification/) (eLearnSecurity Junior Penetration Tester). Para los que no lo sepáis, es una de las varias certificaciones con cierta reputación que existen dentro del ámbito del pentesting.
 
-Dejo un [link](https://pauljerimy.com/security-certification-roadmap/) con el roadmap de todas las certificaciones que existen sobre redes y ciberseguridad, donde puedes ver los **CCNA** de Cisco, las relativas a Cloud Architect (AWS, Google Cloud y Azure) y otras más del contexto de la ciberseguridad como el **OSCP**.
+Dejo un [enlace a Security Certification Roadmap](https://pauljerimy.com/security-certification-roadmap/) con el roadmap de todas las certificaciones que existen sobre redes y ciberseguridad, donde puedes ver los **CCNA** de Cisco, las relativas a Cloud Architect (AWS, Google Cloud y Azure) y otras más del contexto de la ciberseguridad como el **OSCP**.
 
 ![https://pauljerimy.com/security-certification-roadmap/](./image-27.webp)
 
@@ -20,7 +20,7 @@ Llegados hasta aquí, analizaré en detalle los siguientes puntos.
 
 El proceso para obtener el certificado es el siguiente.
 
-* **Paso 1:** Compra la opción de presentarte al examen [aquí](https://elearnsecurity.com/?post_type=product&p=10890). (son 200$ que al cambio se quedan en unos 177€)
+* **Paso 1:** Compra la opción de presentarte al examen [en la web de eLearnSecurity](https://elearnsecurity.com/?post_type=product&p=10890). (son 200$ que al cambio se quedan en unos 177€)
 * **Paso 2:** Desde el momento de la compra, tienes 180 días para prepararte el examen en [INE](https://my.ine.com/path/a223968e-3a74-45ed-884d-2d16760b8bbd) siguiendo el plan de estudio que tienen para el **eJPT**. La preparación para este examen es totalmente gratuita y tienes laboratorios prácticos al estilo CTF. Si cuentas con conocimientos previos en ámbito de redes, ciberseguridad y has hecho algún CTF, no necesitas mucho más que repasar su plan de estudios para presentarte al examen.
 * **Paso 3:** Inicia el proceso del examen. Desde ese momento tienes 3 días para terminarlo. Si suspendes, tienes una opción de recuperación antes de 14 días.
 
@@ -46,7 +46,7 @@ El **eJPT** es una de las certificaciones más básicas que existen en el mundo 
 
 Cuando inicias el proceso, te descargas un archivo ZIP con una carta de compromiso como la que recibirías en la realidad en una empresa donde vas a realizar un pentesting. Lee cuidadosamente esta carta al inicio y repite la lectura eventualmente durante el examen. Encontrarás pistas que en un inicio pueden pasar desapercibidas.
 
-![](./image-28.webp)
+![Portada de la carta de compromiso del examen Junior Penetration Tester](./image-28.webp)
 
 El formato del pentesting que harás es de tipo BlackBox, por lo que no tendrás mucha información del entorno en el que te encuentras. En el ZIP inicial te entregarán un archivo PCAP que tendrás que abrir de manera local con Wireshark para tratar de extraer toda la información posible. Si no haces esto bien, no puedes continuar con el examen y es la parte donde la mayor parte de la gente se encuentra bloqueada.
 

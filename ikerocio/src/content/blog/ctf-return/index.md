@@ -1,12 +1,12 @@
 ---
 title: "CTF - Return WriteUp"
 date: 2022-02-11
-summary: "Se trata de una máquina CTF de Capture The Flag basada en Windows. La vulnerabilidad explotada es la falta de seguridad en un formulario de registro que permite obtener acceso al sistema y escalar privilegios para obtener la flag."
+summary: "Resolución de Return en Hack The Box: una máquina Windows que cae por el formulario de ajustes de una impresora y acaba en escalada de privilegios."
 tags: [CTF, Hacking, Windows]
 image: "./return.webp"
 ---
 
-![](./return.webp)
+![Ficha de la máquina Return de Hack The Box: Windows, dificultad fácil](./return.webp)
 
 Estamos ante una máquina **Windows**. Esto es algo que deducimos una vez hacemos un Ping para comprobar la conexión que tenemos con ella.
 
@@ -37,7 +37,7 @@ Hay un portal web abierto en el puerto 80 y parece un panel de administración d
 
 En estos casos donde el formulario te permite introducir una IP, una buena prueba es ponerte en escucha para ver que información te envía el servidor.
 
-![](./image-7.webp)
+![Formulario de ajustes de la impresora con servidor, puerto 389, usuario svc-printer y contraseña](./image-7.webp)
 
 Cambio la dirección IP a mi equipo y me pongo en escucha en el mismo puerto con netcat.
 

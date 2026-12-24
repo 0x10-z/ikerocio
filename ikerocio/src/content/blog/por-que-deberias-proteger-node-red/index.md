@@ -1,12 +1,12 @@
 ---
 title: "¿Por qué deberías proteger Node-RED?"
 date: 2023-01-15
-summary: "Reto CTF: Node-RED es una herramienta de programación visual con nodos que se comunican entre sí. Se pueden aprovechar vulnerabilidades como ejecución de comandos y acciones de entrada/salida por TCP para comprometer el sistema. Es importante proteger Node-RED mediante el uso de autenticación, HTTPS y la deshabilitación de nodos innecesarios. No debemos confiarnos solo por usar contenedores."
+summary: "Un Node-RED sin contraseña permite ejecutar comandos en tu servidor, también dentro de un contenedor. Prueba de concepto y cómo protegerlo."
 tags: [Ciberseguridad, Docker]
 image: "./nodered-pwned.webp"
 ---
 
-![](./nodered-pwned.webp)
+![Logotipo de Node-RED rodeado de sellos de PWNED](./nodered-pwned.webp)
 
 ## ¿Qué es Node-RED?
 
@@ -29,7 +29,7 @@ En otras palabras, es una plataforma que mediante cajitas que hacen distintas co
 
 3. Confirmo que el contenedor está funcionando correctamente y podemos empezar con la prueba de concepto.
 
-![](./image-4.webp)
+![Contenedor de Node-RED en marcha en Docker Desktop, puerto 1880](./image-4.webp)
 
 > ⚠️Esta prueba se realiza utilizando contenedores Docker, pero es también posible hacerlo sin utilizar ninguna tecnología de contenedorización.
 
@@ -37,11 +37,11 @@ En otras palabras, es una plataforma que mediante cajitas que hacen distintas co
 
 Arranco una máquina virtual de tal forma que simularemos ser el atacante de la prueba. El esquema es el siguiente.
 
-![](./nodered-esquema-2.svg)
+![Esquema del ataque: el atacante entra por el puerto 1880 y recibe una shell por el 9999](./nodered-esquema-2.svg)
 
 Mi máquina virtual es capaz de acceder al puerto *1880* del PC con *Windows 11* corriendo el contenedor de **Node-RED**.
 
-![](./image-3.webp)
+![Editor de Node-RED abierto en el navegador sin pedir contraseña](./image-3.webp)
 
 Los nodos de los cuales voy a sacar provecho son los siguientes:
 
@@ -51,7 +51,7 @@ Los nodos de los cuales voy a sacar provecho son los siguientes:
 
 Son solamente necesarios estos tres nodos para comprometer el sistema. El siguiente flujo entabla una **shell reversa** por el puerto *9999*
 
-![](./image-5.webp)
+![Flujo de Node-RED con una entrada TCP, un nodo exec y una salida TCP](./image-5.webp)
 
 Me pongo en escucha desde la máquina atacante con la IP 192.168.1.138 y veamos que ocurre.
 

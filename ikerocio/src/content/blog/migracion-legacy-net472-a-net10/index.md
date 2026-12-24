@@ -1,7 +1,7 @@
 ---
 title: "Migrando una solución legacy de .NET Framework 4.7.2 a .NET 10"
 date: 2026-03-07
-summary: "Cómo migramos 185 proyectos de .NET Framework 4.7.2 a .NET 10 sin congelar producción: SDK-style, multi-targeting, mejoras incrementales y mantener el ritmo de nuevos lanzamientos y correcciones en paralelo. Muchas de las lecciones son agnósticas al lenguaje/framework y aplican a cualquier proceso de modernización de un sistema grande."
+summary: "Cómo migramos 185 proyectos de .NET Framework 4.7.2 a .NET 10 sin parar producción: SDK-style, multi-targeting y mejoras incrementales."
 tags: [.NET, Desarrollo de software]
 image: "./OIP.webp"
 ---

@@ -1,12 +1,12 @@
 ---
 title: "CTF - Validation WriteUp"
 date: 2022-02-08
-summary: "Reto CTF que consiste en encontrar vulnerabilidades en una máquina virtual. Se detectan puertos abiertos y se encuentra un formulario vulnerable a XSS y una inyección SQL. Se obtiene acceso y se enumeran las flags."
+summary: "Resolución de Validation en Hack The Box: un formulario vulnerable a XSS y a inyección SQL que permite entrar en la máquina y leer las flags."
 tags: [CTF, Hacking]
 image: "./validation.webp"
 ---
 
-![](./validation.webp)
+![Ficha de la máquina Validation de Hack The Box: Linux, dificultad fácil](./validation.webp)
 
 Esta máquina es del creador de contenido de Ciberseguridad [IppSec](https://www.youtube.com/c/ippsec/videos). Podemos encontrar varias máquinas suyas en HTB y suelen ser todas bastante entretenidas.
 
@@ -42,7 +42,7 @@ El puerto 8080 devuelve un http status code 502 y el 4566 un 403 forbidden, por 
 
 En la página principal aparece un formulario donde podemos introducir un nombre y elegir un país.
 
-![](./form.webp)
+![Formulario de registro con nombre de usuario y país](./form.webp)
 
 Parece que al rellenarlo, nos lleva a otra página con la información registrada. Probamos una inyección XSS en el campo *Username* y avanzamos.
 
@@ -52,7 +52,7 @@ alert("XSS attack");
 ```
 Pulsamos al botón de Join Now y encontramos lo siguiente.
 
-![](./xss.webp)
+![Alerta del navegador que confirma el ataque XSS](./xss.webp)
 
 Una vez que validamos que es vulnerable a ataques XSS, busco el siguiente código en el cheatsheet de [R0B1NL1N](https://github.com/R0B1NL1N/WebHacking101/blob/master/xss-reflected-steal-cookie.md).
 

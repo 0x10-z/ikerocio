@@ -1,12 +1,12 @@
 ---
 title: "Por qué permitir subir archivos a tu web es peligroso"
 date: 2022-02-06
-summary: "En este post hablaré sobre los riesgos de permitir la subida de archivos en plataformas web. Enumeraré las vulnerabilidades que pueden aprovecharse, como la ejecución de código remoto en el cliente o en el servidor. Explicaré una prueba de concepto y daré consejos para prevenir estos ataques."
+summary: "Los riesgos de permitir la subida de archivos en una web: ejecución remota de código, una prueba de concepto y consejos para evitarlo."
 tags: [Hacking, Ciberseguridad]
 image: "./Screenshot_6.webp"
 ---
 
-![](./Screenshot_6.webp)
+![Esquema de un ataque por subida de archivos a una aplicación web vulnerable](./Screenshot_6.webp)
 
 El post de hoy va a tratar sobre el riesgo potencial que se crea en aquellas plataformas que permiten a los usuarios subir archivos a través de algún formulario.
 
@@ -23,7 +23,7 @@ De este último, he preparado una prueba de concepto que servirá para entender 
 
 ## Unrestricted File Upload Vulnerability
 
-El código de la prueba se puede descargar del siguiente [link](https://github.com/iocio005/Unrestricted-File-Upload-Vulnerability). Como siempre, se puede poner en marcha del siguiente modo.
+El código de la prueba se puede descargar del siguiente [repositorio de GitHub](https://github.com/iocio005/Unrestricted-File-Upload-Vulnerability). Como siempre, se puede poner en marcha del siguiente modo.
 
 
 ```
@@ -35,7 +35,7 @@ docker-compose up
 
 Estamos ante una aplicación que permite subir imágenes para visualizarlas online, como si se tratase de un álbum de fotos. Esta aplicación se ejecuta en un servidor que interpreta código PHP. Un atacante no tiene por qué conocer esta información, pero es relativamente fácil llegar a esta conclusión analizando el host remoto con una serie de herramientas o incluso, conociendo el CMS que está corriendo.
 
-![](./ezgif-5-1b4b7d19e3-4.webp)
+![Web de prueba con un formulario de subida de archivos sin restricciones](./ezgif-5-1b4b7d19e3-4.webp)
 
 El ataque consta de 3 pasos:
 
@@ -70,10 +70,10 @@ Llegados a este punto, ya hemos obtenido la ejecución remota de código. A part
 
 ## Y, ¿qué puedo hacer para prevenir esto?
 
-Son varias las cosas que deberías tener en cuenta como ves en este [link](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), pero los siguientes puntos deberían ser básicos para tu servidor:
+Son varias las cosas que deberías tener en cuenta como ves en esta [guía de OWASP sobre subida de archivos](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), pero los siguientes puntos deberían ser básicos para tu servidor:
 
 * El atributo Accept en el html del lado de [cliente](https://developer.mozilla.org/es/docs/Web/HTML/Attributes/accept). Ojo, esto por si solamente no sirve de nada, debe ir acompañado obligatoriamente del siguiente punto.
-* Valida el tipo de archivo en el servidor. No te fíes únicamente de la cabecera Content-Type, un usuario podría modificar esto. En el siguiente [enlace](https://dev.to/einlinuus/how-to-upload-files-with-php-correctly-and-securely-1kng) tienes un ejemplo de como se haría en PHP, pero básicamente consiste en leer el [MimeType](https://developer.mozilla.org/es/docs/Web/HTTP/Basics_of_HTTP/MIME_types) del archivo y mediante una [Whitelist](https://www.hypr.com/whitelist/), permitir unas extensiones concretas excluyendo automáticamente todas las demás.
+* Valida el tipo de archivo en el servidor. No te fíes únicamente de la cabecera Content-Type, un usuario podría modificar esto. En el siguiente [artículo sobre subir archivos con PHP](https://dev.to/einlinuus/how-to-upload-files-with-php-correctly-and-securely-1kng) tienes un ejemplo de como se haría en PHP, pero básicamente consiste en leer el [MimeType](https://developer.mozilla.org/es/docs/Web/HTTP/Basics_of_HTTP/MIME_types) del archivo y mediante una [Whitelist](https://www.hypr.com/whitelist/), permitir unas extensiones concretas excluyendo automáticamente todas las demás.
 * Fija un tamaño límite del archivo. Si es posible, aplica algún tipo de umbral máximo de subida de archivo por cada usuario. No permitas subir archivos sin estar autenticado.
 * Almacena los archivos en un lugar externo al servidor que corre la aplicación. En caso de no ser posible, ubica la carpeta de subidas fuera del directorio webroot.
 * Utiliza identificadores que se mapeen con cada archivo. Es decir, en el caso de la aplicación de prueba, la forma de acceder al archivo subido no debería ser http://127.0.0.1/php\_rce.php, debería ser mediante una URI aleatoria tipo http://127.0.0.1/123456789.

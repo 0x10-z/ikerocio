@@ -1,18 +1,18 @@
 ---
 title: "Despliega un hidden service en la red TOR (Deep Web)"
 date: 2023-04-24
-summary: "En este artículo, aprenderás cómo desplegar una web en la red Tor, también conocida como Deep Web. Exploraremos qué es un hidden service en Tor y sus características. También veremos los archivos necesarios y cómo configurarlos en Docker. Finalmente, te mostraré cómo probar y acceder a una web en la red Tor utilizando Tor Browser."
+summary: "Qué es un hidden service y cómo desplegar tu propia web .onion en la red Tor con Docker y nginx, paso a paso."
 tags: [Ciberseguridad, Docker]
 image: "./tor-hidden-background-1.webp"
 ---
 
-![](./tor-hidden-background-1.webp)
+![Lluvia de caracteres verdes sobre fondo negro](./tor-hidden-background-1.webp)
 
 Vamos a ver lo fácil que es publicar una web (*hidden service*) que solo es visible dentro de la red Toro lo que más llanamente se conoce como **Deep Web.**
 
 ## Introducción
 
-Un *hidden service* en la red Tor se refiere a un servicio o sitio web que se aloja en una red anónima dentro de la Deep Web. Estos sitios web no son accesibles a través de Internet público, sino que solo se pueden acceder a través de un navegador especializado denominado *[Tor Browser](https://www.torproject.org/es/download/)*. Puedes descargarlo de forma gratuita desde [https://torproject.org/es/download/](https://www.torproject.org/es/download/).
+Un *hidden service* en la red Tor se refiere a un servicio o sitio web que se aloja en una red anónima dentro de la Deep Web. Estos sitios web no son accesibles a través de Internet público, sino que solo se pueden acceder a través de un navegador especializado denominado *[Tor Browser](https://www.torproject.org/es/download/)*. Puedes descargarlo de forma gratuita desde [Descargar Tor Browser](https://www.torproject.org/es/download/).
 
 Los sitios web de *hidden service* se ejecutan en servidores dentro de la red Tor y se identifican por una dirección *.onion* en lugar de una dirección IP convencional. Estas direcciones *.onion* se generan automáticamente y son únicas para cada sitio web, lo que los hace difíciles de rastrear y localizar. La pinta que tienen son las de un *hash* aleatorio generado por una clave pública. Por ejemplo: *ca4p2udpkmrambici5vs3e3bqsqelorqr6lzr5cdk2ab7acsyp2njiid.onion*
 
@@ -104,7 +104,7 @@ docker-compose up
 ```
 3. Cuando tengamos el servicio corriendo en la terminal, buscamos una entrada como la siguiente:
 
-![](./tor-nginx-bash.webp)
+![Terminal con Tor arrancado al 100 % y la dirección .onion generada](./tor-nginx-bash.webp)
 
 Copiamos en el portapapeles la URL generada *nq35a2auw5abqiz5sgtfj4yzggdak3n3roci4cmppo64nujh33plz4ad.onion*
 

@@ -1,16 +1,16 @@
 ---
 title: "CTF - Pandora WriteUp"
 date: 2022-01-29
-summary: "Este texto es un resumen de un CTF en el que se explora la máquina Pandora, que presenta vulnerabilidades como SNMP y una inyección SQL en el software PandoraFMS. Se obtiene acceso a la máquina y se escala privilegios mediante una vulnerabilidad de Path Hijacking en el archivo pandora_backup. Se consigue acceso como usuario root y se recupera la flag."
+summary: "Resolución de Pandora en Hack The Box: enumeración SNMP, inyección SQL en Pandora FMS y escalada a root mediante Path Hijacking."
 tags: [CTF, Hacking]
 image: "./pandora-750x410.webp"
 ---
 
-![](./pandora-750x410.webp)
+![Ficha de la máquina Pandora de Hack The Box: Linux, dificultad fácil](./pandora-750x410.webp)
 
 He de decir que esta máquina aunque se encuentra entre las fáciles, me ha costado más de lo que me imaginaba y de hecho, los usuarios de la plataforma tienen otra opinión de la dificultad al respecto, como se puede ver en la imagen inferior:
 
-![](./Screenshot_1.webp)
+![Gráfico con la dificultad de la máquina según los usuarios](./Screenshot_1.webp)
 
 ## 1. Reconocimiento
 
@@ -146,7 +146,7 @@ De esta forma, si accedo desde mi navegador a http://localhost:8080/pandora\_con
 
 ![Pandora FMS 742 index](./Screenshot_6.webp)
 
-Llegados a este punto, tras visitar cada uno de los menús en busca de alguna opción de continuar con el proceso, me he decantado por buscar en internet vulnerabilidades relativas a PandoraFMS de ejecución de código remoto o RCE. He encontrado un [enlace](https://www.rapid7.com/db/modules/exploit/linux/http/pandora_fms_events_exec/) donde se describe un script de Metasploit que permite hacer esto. He decidido lanzar Burpsuite para interceptar la petición que lanza el script y ver con mis propios ojos que hace el exploit. Tras incrustarle la cookie que me permite estar autenticado y ver la ubicación de donde poner el comando a ejecutar, he obtenido la primera flag básica del usuario Matt.
+Llegados a este punto, tras visitar cada uno de los menús en busca de alguna opción de continuar con el proceso, me he decantado por buscar en internet vulnerabilidades relativas a PandoraFMS de ejecución de código remoto o RCE. He encontrado un [módulo de Metasploit para Pandora FMS](https://www.rapid7.com/db/modules/exploit/linux/http/pandora_fms_events_exec/) donde se describe un script de Metasploit que permite hacer esto. He decidido lanzar Burpsuite para interceptar la petición que lanza el script y ver con mis propios ojos que hace el exploit. Tras incrustarle la cookie que me permite estar autenticado y ver la ubicación de donde poner el comando a ejecutar, he obtenido la primera flag básica del usuario Matt.
 
 ![Burpsuite repeater](./burpsuite2.webp)
 

@@ -1,12 +1,12 @@
 ---
 title: "No, Twitter no es inseguro"
 date: 2023-02-20
-summary: "Reto CTF que consiste en analizar la seguridad de la autenticación de Twitter. Se atacan las vulnerabilidades de la autenticación de doble factor vía SMS y se sugiere utilizar métodos más seguros como TOTP o USB key."
+summary: "Por qué la autenticación en dos pasos por SMS es la opción más débil en Twitter y qué usar en su lugar: TOTP o una llave USB."
 tags: [Ciberseguridad, Actualidad]
 image: "./twitter_2fa.webp"
 ---
 
-![](./twitter_2fa.webp)
+![Portada: autenticación en dos pasos en Twitter](./twitter_2fa.webp)
 
 De hecho, n(os) ha hecho un favor.
 
@@ -42,7 +42,7 @@ La autenticación en dos fases (**2FA**) es un **método de seguridad de adminis
 
 La forma de funcionamiento es la siguiente:
 
-![](./2fa_Excalidraw-1.webp)
+![Diagrama de la autenticación en dos pasos entre el mecanismo 2FA, el usuario y Twitter](./2fa_Excalidraw-1.webp)
 
 1. Inicias sesión en una plataforma mediante un usuario y una contraseña.
 2. Si la contraseña es correcta, se genera un desafio. Este desafio consiste en introducir una clave válida.

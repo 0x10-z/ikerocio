@@ -1,9 +1,9 @@
 ---
 title: "One Cat a Day: Un Juego de Colección Felina"
 date: 2024-11-01
-summary: "One Cat a Day es una app de colección diaria donde cada día te espera un nuevo gato con su propia historia y encanto. Desde gatos legendarios hasta felinos graciosos, puedes coleccionarlos todos y ganar insignias exclusivas al completar desafíos especiales. Ideal para los amantes de los gatos y los coleccionistas, esta app promete diversión felina sin límites y desafíos diarios. ¡No te pierdas ni un gato y construye tu propia galería gatuna!"
+summary: "One Cat a Day, hecha con React Native y Expo: una app en la que cada día consigues un gato nuevo, con su historia y sus medallas."
 tags: [Proyectos personales]
-image: "./1.gif"
+image: "./first.webp"
 ---
 
 Todo empezó un viernes aburrido en casa. Un día perfecto para hacer algo totalmente útil, ¿verdad?
@@ -14,13 +14,13 @@ La idea de hacer apps "agnósticas" (que no discriminan entre iOS, Android, o we
 
 Así que, en un fin de semana, me dije: "¿Por qué no hacer un juego donde cada día consigas un gato?" Así nació **One Cat a Day**. ¡Literalmente, un fin de semana de código y aquí estamos! 😹
 
-![](./first.webp)
+![Pantalla de One Cat a Day con el gato del día, Bigotes Clandestino](./first.webp)
 
 ## ¿De Qué Trata el Juego?
 
 La aplicación consiste en coleccionar tarjetas de gatos y conseguir insignias con gatos especiales. Cada tarjeta viene con el nombre de un gato y una descripción graciosa, ¡y tengo 365 gatos esperando a ser capturados! 😸 
 
-![](./list.webp)
+![Lista de gatos coleccionados en One Cat a Day](./list.webp)
 
 ¿Que cómo hice las descripciones y nombres? Fácil. **ChatGPT** me echó una pata (¡o varias!). Le pedí nombres y descripciones de gatos épicos, porque, sinceramente, ¡tenía prisa por pasar a la parte divertida!
 
@@ -65,7 +65,7 @@ funny_names = {
 
 Para el desarrollo usé **React Native** y **Expo**, lo que hizo mucho más sencillo el compilado y despliegue. Puedes echar un vistazo a la app en la [versión web](https://one-cat-a-day.vercel.app/) gracias a la flexibilidad de React Native. Y, para los que quieran trastear, aquí está el [repositorio](https://github.com/0x10-z/One-Cat-a-Day).
 
-![](./example.webp)
+![Ficha del gato Gatín Tarantino con su peso y sus puntuaciones](./example.webp)
 
 ## ¿Cómo lo Hice?
 
@@ -107,7 +107,7 @@ Aquí tenéis todas las fotos [en GitHub](https://github.com/0x10-z/One-Cat-a-Da
 
 Además, he añadido un sistema de insignias. Algunos gatos tienen [insignias](https://github.com/0x10-z/One-Cat-a-Day/blob/master/lib/all_badges.json). El criterio para ganarlas varía: puede ser por un gato en específico, una fecha especial, o alcanzar un número de gatos capturados.
 
-![](./badges.webp)
+![Medallas de One Cat a Day](./badges.webp)
 
 ```json
 [
@@ -135,7 +135,7 @@ Además, he añadido un sistema de insignias. Algunos gatos tienen [insignias](h
 ]
 ```
 
-![](./1.gif)
+![Aviso de One Cat a Day: ya has atrapado el gato de hoy](./1.gif)
 
 ## Publicando en Google Play: Una Aventura
 
@@ -146,10 +146,10 @@ Ahora, la parte menos divertida: publicar en **Google Play**. Creía que subir l
 Así fue como nació y se lanzó **One Cat a Day**. Un juego simple y entretenido que permite a los usuarios coleccionar gatos y descubrir insignias especiales, sin importar el dispositivo. ¡A ver cuántos gatos puedes conseguir!
 
 [https://play.google.com/store/apps/details?id=com.ikerocio.onecataday](https://play.google.com/store/apps/details?id=com.ikerocio.onecataday)
-![](./gplay.webp)
+![One Cat a Day en Google Play](./gplay.webp)
 
 ---
 
 Espero que disfrutes de la app tanto como yo disfruté creándola. 🚀 Y recuerda, ¡no te pierdas ni un solo gato del día!
 
-![](./2.gif)
+![Cuenta atrás en One Cat a Day hasta el próximo gato](./2.gif)

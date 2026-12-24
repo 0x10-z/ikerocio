@@ -19,11 +19,33 @@ const t = (key: string) => {
 }
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,jpg,webp}', { eager: true })
 const img = (path: string) => files[`../assets/${path}`].default
+const site = (path: string) => new URL(path, Astro.site).href
+const schema = [
+  { '@type': 'WebSite', name: 'Iker Ocio', url: site('/'), inLanguage: ['es', 'en'] },
+  {
+    '@type': 'ProfilePage',
+    url: site(lang === 'en' ? '/en' : '/'),
+    mainEntity: {
+      '@type': 'Person',
+      '@id': site('/#iker'),
+      name: 'Iker Ocio Zuazo',
+      url: site('/'),
+      image: site(photo.src),
+      description: t('metaDescription'),
+      email: 'mailto:iker@ikerocio.com',
+      jobTitle: lang === 'en' ? 'Software engineer' : 'Ingeniero de software',
+      worksFor: { '@type': 'Organization', name: experiences[0].title, url: experiences[0].url },
+      alumniOf: [...new Set(educations.map((e) => t(e.title)))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+      knowsAbout: skills.map((s) => t(s.title)),
+      sameAs: rrss.map((r) => r.url).filter((url) => url.startsWith('https')),
+    },
+  },
+]
 const latest = (await getPosts()).slice(0, 3)
 ---
-<Base title="Iker Ocio Zuazo" description={t('metaDescription')} lang={lang} translated>
+<Base title="Iker Ocio Zuazo" description={t('metaDescription')} lang={lang} translated schema={schema}>
   <section class="wrap hero">
-    <Image src={photo} alt="Iker Ocio Zuazo" width={200} densities={[1, 2]} loading="eager" fetchpriority="high" />
+    <Image src={photo} alt="Iker Ocio Zuazo" width={199} densities={[1, 2]} loading="eager" fetchpriority="high" />
     <div>
       <h1>Iker Ocio Zuazo</h1>
       <p class="lead">{t('personalDescription1')}</p>

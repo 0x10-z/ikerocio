@@ -1,12 +1,12 @@
 ---
 title: "OWASP Top Ten: Amenazas en seguridad web y cómo mitigarlas"
 date: 2024-10-26
-summary: "Explora las vulnerabilidades más críticas en aplicaciones web según OWASP y cómo han evolucionado en el OWASP Top Ten 2021. Descubre qué nuevas amenazas enfrentarán los desarrolladores en la actualización de 2025 y por qué es crucial integrar la seguridad desde las primeras fases del desarrollo."
+summary: "Las diez vulnerabilidades web más críticas según el OWASP Top Ten 2021, qué cambió desde 2017 y cómo prevenirlas desde el diseño."
 tags: [Ciberseguridad]
 image: "./0.webp"
 ---
 
-![](./0.webp)
+![Logotipo de OWASP](./0.webp)
 
 ## **Introducción: ¿Qué es OWASP?**
 
@@ -18,7 +18,7 @@ A continuación, exploraremos algunas de las vulnerabilidades más comunes de es
 
 ## Top 10 de 2021
 
-![](./1.webp)
+![Cambios entre el OWASP Top 10 de 2017 y el de 2021](./1.webp)
 
 El gráfico muestra cómo el OWASP Top Ten ha cambiado entre 2017 y 2021:
 
@@ -41,7 +41,7 @@ Las vulnerabilidades se categorizan como A01-A10 seguido del año y una breve de
 
 Imaginemos que estamos visitando nuestra cuenta del banco:
 
-![](./image1.webp)
+![Cuenta bancaria de ejemplo con user_id=1 en la URL](./image1.webp)
 
 Observamos la URL y vemos algo como lo siguiente:
 
@@ -51,7 +51,7 @@ https://banco.com/cuenta?user_id=1
 
 Si cambiamos el `user_id` por otro número aleatorio, podríamos acceder a la cuenta de otro usuario:
 
-![](./image2.webp)
+![Al cambiar user_id a 5 en la URL se ve la cuenta de otra persona](./image2.webp)
 
 Aunque esta vulnerabilidad parezca simple, es bastante común cuando no se implementan las verificaciones necesarias para controlar el acceso. No es solo responsabilidad del desarrollador, debe considerarse en todas las fases del **SDLC** (Ciclo de Vida del Desarrollo de Software):
 1. **Requisitos**
@@ -97,11 +97,11 @@ El diseño inseguro se refiere a vulnerabilidades inherentes a la arquitectura d
 
 Hace un tiempo, Instagram permitía restablecer contraseñas mediante un código de 6 dígitos enviado al móvil del usuario. Un atacante podía intentar forzar el código por fuerza bruta, pero Instagram limitaba los intentos a 250 por IP antes de bloquear más intentos.
 
-![](./2.webp)
+![Ataque de fuerza bruta desde un solo equipo, bloqueado tras 250 intentos](./2.webp)
 
 Sin embargo, se descubrió que el límite solo se aplicaba a cada IP individual. Un atacante con varias IPs podía intentar 250 códigos por cada una. Para un código de 6 dígitos (un millón de combinaciones posibles), un atacante necesitaría 4000 IPs para cubrir todos los códigos, algo factible mediante servicios en la nube.
 
-![](./3.webp)
+![Ataque de fuerza bruta repartido entre varios equipos para evitar el bloqueo](./3.webp)
 
 Este problema radica en el **diseño**, no en la implementación. Se asumió erróneamente que los usuarios no podrían usar múltiples IPs para atacar el sistema.
 
@@ -109,13 +109,13 @@ Este problema radica en el **diseño**, no en la implementación. Se asumió err
 
 Dado que las vulnerabilidades de diseño inseguro se introducen en una fase temprana del desarrollo, resolverlas puede requerir reconstruir partes de la aplicación desde cero, lo que suele ser más difícil que corregir vulnerabilidades relacionadas con el código. **La mejor forma de evitar este tipo de vulnerabilidades es realizar un modelado de amenazas en las primeras etapas del ciclo de desarrollo**.
 
-![](./4.webp)
+![Mensaje de error que revela que el usuario no existe](./4.webp)
 
 Por ejemplo, aquí se está filtrando información de usuarios registrados, lo que podría permitir ataques dirigidos. Esta información no debería ser visible. En su lugar, se debería enviar un correo de recuperación de contraseña si el usuario existe, pero el resultado visible para el usuario debería ser siempre el mismo.
 
 Además, la forma de recuperar contraseñas puede ser insegura si se utilizan preguntas de seguridad fáciles de adivinar con pocas pruebas.
 
-![](./5.webp)
+![Mensaje de error que confirma que el usuario existe aunque la respuesta sea incorrecta](./5.webp)
 
 ¿Cuántos colores hay? **Rojo**, **verde**, **azul**, **amarillo**, **naranja**,... con unos pocos intentos se puede adivinar la contraseña.
 
