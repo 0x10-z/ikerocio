@@ -126,8 +126,7 @@ export const experiences = [
     "text": "experienceCronolyDescription",
     "date": "experienceCronoly",
     "url": "https://cronoly.com",
-    "icon": "faClock",
-    "color": "#1E88E5",
+    "image": "companies/cronoly.png",
     "badges": []
   },
   {

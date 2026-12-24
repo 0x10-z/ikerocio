@@ -62,9 +62,7 @@ const latest = (await getPosts()).slice(0, 3)
       <div>
         {experiences.map((e) => (
           <article class="job">
-            {e.image
-              ? <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
-              : <span class="logo" style={`background: ${e.color}`}><Icon name={e.icon!} /></span>}
+            <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
             <div>
               <h3>{e.title} {e.url === '#' ? <span class="date">{t(e.date)}</span> : <a class="date" href={e.url}>{t(e.date)}</a>}</h3>
               <p>{t(e.text)}</p>
