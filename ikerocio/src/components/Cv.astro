@@ -108,3 +108,12 @@ const latest = (await getPosts()).slice(0, 3)
     </div>
   </section>
 </Base>
+<script>
+  // Nieve en diciembre, enero y febrero, según la fecha del visitante
+  if ([11, 0, 1].includes(new Date().getMonth())) {
+    const snow = document.createElement('script')
+    snow.src = 'https://app.embed.im/snow.js'
+    snow.defer = true
+    document.body.append(snow)
+  }
+</script>

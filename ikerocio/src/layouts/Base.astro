@@ -3,6 +3,7 @@ import '../styles.css'
 import logo from '../assets/io-icon.png'
 import { Image } from 'astro:assets'
 import Icon from '../components/Icon.astro'
+import { version } from '../lib/version'
 
 interface Props {
   title: string
@@ -101,6 +102,7 @@ const jsonLd = article && {
       <a href="https://www.linkedin.com/in/iker-ocio-zuazo/">LinkedIn</a>
       <a href="https://github.com/0x10-z">GitHub</a>
       <a href="/feed.xml">RSS</a>
+      <p class="version"><Icon name="faCopyright" />v{version}</p>
     </footer>
     <script>
       document.getElementById('theme')!.addEventListener('click', () => {
