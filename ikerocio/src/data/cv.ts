@@ -122,6 +122,15 @@ export const experiences = [
     ]
   },
   {
+    "title": "Cronoly",
+    "text": "experienceCronolyDescription",
+    "date": "experienceCronoly",
+    "url": "https://cronoly.com",
+    "icon": "faClock",
+    "color": "#1E88E5",
+    "badges": []
+  },
+  {
     "title": "Kurago Software",
     "text": "experienceKuragoDescription",
     "date": "experienceKurago",

@@ -34,7 +34,7 @@ const schema = [
       description: t('metaDescription'),
       email: 'mailto:iker@ikerocio.com',
       jobTitle: t('roleBystronic'),
-      worksFor: { '@type': 'Organization', name: experiences[0].title, url: experiences[0].url },
+      worksFor: experiences.slice(0, 2).map((e) => ({ '@type': 'Organization', name: e.title, url: e.url })),
       alumniOf: [...new Set(educations.map((e) => t(e.title)))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       knowsAbout: skills.map((s) => t(s.title)),
       sameAs: rrss.map((r) => r.url).filter((url) => url.startsWith('https')),
@@ -62,11 +62,13 @@ const latest = (await getPosts()).slice(0, 3)
       <div>
         {experiences.map((e) => (
           <article class="job">
-            <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
+            {e.image
+              ? <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
+              : <span class="logo" style={`background: ${e.color}`}><Icon name={e.icon!} /></span>}
             <div>
               <h3>{e.title} {e.url === '#' ? <span class="date">{t(e.date)}</span> : <a class="date" href={e.url}>{t(e.date)}</a>}</h3>
               <p>{t(e.text)}</p>
-              <ul class="tags">{e.badges.map((b) => <li>{b}</li>)}</ul>
+              {e.badges.length > 0 && <ul class="tags">{e.badges.map((b) => <li>{b}</li>)}</ul>}
             </div>
           </article>
         ))}
