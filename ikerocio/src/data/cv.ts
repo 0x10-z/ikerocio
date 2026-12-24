@@ -2,6 +2,18 @@
 
 export const skills = [
   {
+    "title": "skillArchitecture",
+    "text": "skillArchitectureDescription",
+    "icon": "faProjectDiagram",
+    "color": "#CA8A04"
+  },
+  {
+    "title": "skillAi",
+    "text": "skillAiDescription",
+    "icon": "faRobot",
+    "color": "#0D9488"
+  },
+  {
     "title": "skillSoftSkill",
     "text": "skillSoftSkillDescription",
     "icon": "faHandsHelping",
@@ -14,28 +26,10 @@ export const skills = [
     "color": "#16A34A"
   },
   {
-    "title": "skillGit",
-    "text": "skillGitDescription",
-    "icon": "faCodeBranch",
-    "color": "#F43F5E"
-  },
-  {
-    "title": "skillArchitecture",
-    "text": "skillArchitectureDescription",
-    "icon": "faProjectDiagram",
-    "color": "#CA8A04"
-  },
-  {
-    "title": "skillDataAnalysis",
-    "text": "skillDataAnalysisDescription",
-    "icon": "faChartBar",
-    "color": "#d910f1"
-  },
-  {
-    "title": "skillCybersec",
-    "text": "skillCybersecDescription",
-    "icon": "faShieldAlt",
-    "color": "rgb(221, 149, 81)"
+    "title": "skillItOt",
+    "text": "skillItOtDescription",
+    "icon": "faServer",
+    "color": "#868e96"
   },
   {
     "title": "skillDevops",
@@ -50,16 +44,16 @@ export const skills = [
     "color": "#ff9900"
   },
   {
+    "title": "skillCybersec",
+    "text": "skillCybersecDescription",
+    "icon": "faShieldAlt",
+    "color": "rgb(221, 149, 81)"
+  },
+  {
     "title": "skillPython",
     "text": "skillPythonDescription",
     "icon": "faPython",
     "color": "#4584b6"
-  },
-  {
-    "title": "skillItOt",
-    "text": "skillItOtDescription",
-    "icon": "faServer",
-    "color": "#868e96"
   },
   {
     "title": "skillJavascript",
@@ -68,10 +62,34 @@ export const skills = [
     "color": "#f7df1e"
   },
   {
+    "title": "skillDb",
+    "text": "skillDbDescription",
+    "icon": "faDatabase",
+    "color": "#00758f"
+  },
+  {
+    "title": "skillGit",
+    "text": "skillGitDescription",
+    "icon": "faCodeBranch",
+    "color": "#F43F5E"
+  },
+  {
     "title": "skillCss",
     "text": "skillCssDescription",
     "icon": "faCss3Alt",
     "color": "#264de4"
+  },
+  {
+    "title": "skillAndroid",
+    "text": "skillAndroidDescription",
+    "icon": "faAndroid",
+    "color": "#a4c639"
+  },
+  {
+    "title": "skillDataAnalysis",
+    "text": "skillDataAnalysisDescription",
+    "icon": "faChartBar",
+    "color": "#d910f1"
   },
   {
     "title": "skillJava",
@@ -84,18 +102,6 @@ export const skills = [
     "text": "skillPhpDescription",
     "icon": "faPhp",
     "color": "#4f5b93"
-  },
-  {
-    "title": "skillDb",
-    "text": "skillDbDescription",
-    "icon": "faDatabase",
-    "color": "#00758f"
-  },
-  {
-    "title": "skillAndroid",
-    "text": "skillAndroidDescription",
-    "icon": "faAndroid",
-    "color": "#a4c639"
   }
 ]
 
@@ -109,18 +115,20 @@ export const experiences = [
     "badges": [
       ".NET",
       "WPF",
-      "WebApi",
+      "Web API",
       "React",
-      "Testing",
-      "Websockets",
-      "OpcUA",
-      "Software Engineering",
-      "Industry 4.0",
-      "InnoSetup",
-      "Agile",
-      "Devops",
-      "MkDocs"
+      "OPC UA",
+      "Testing"
     ]
+  },
+  {
+    "title": "Cronoly",
+    "text": "experienceCronolyDescription",
+    "date": "experienceCronoly",
+    "url": "https://cronoly.com",
+    "icon": "faClock",
+    "color": "#1E88E5",
+    "badges": []
   },
   {
     "title": "Kurago Software",
@@ -130,17 +138,12 @@ export const experiences = [
     "image": "companies/kurago_software.jpg",
     "badges": [
       ".NET",
-      "WPF",
       "React",
-      "Testing",
-      "Websockets",
-      "OpcUA",
-      "Software Engineering",
-      "Industry 4.0",
-      "InnoSetup",
-      "Agile",
-      "Devops",
-      "MkDocs"
+      "DDD",
+      "NATS",
+      "GraphQL",
+      "OPC UA",
+      "CI/CD"
     ]
   },
   {
@@ -151,12 +154,10 @@ export const experiences = [
     "image": "companies/smc.png",
     "badges": [
       ".NET",
-      "Testing",
       "SignalR",
-      "OpcUA",
-      "Industry 4.0",
       "Django",
-      "RabbitMQ"
+      "RabbitMQ",
+      "OPC UA"
     ]
   },
   {
@@ -183,7 +184,7 @@ export const experiences = [
       "Python",
       "Django",
       "React",
-      "Web Scrapping",
+      "Web scraping",
       "Android"
     ]
   },
@@ -297,7 +298,38 @@ export const rrss = [
   }
 ]
 
+/** Los que salen con imagen en la portada; el resto va en la lista */
+export const featured = 6
+
 export const projects = [
+  {
+    "title": "Retrogasteiz",
+    "image": "portfolio/retrogasteiz_landscape2.png",
+    "code": "https://github.com/0x10-z/retrogasteiz",
+    "url": "https://retrogasteiz.com",
+    "tags": [
+      "Python",
+      "AI",
+      "Image Processing",
+      "Photography",
+      "Personal",
+      "Web scraping"
+    ],
+    "text": "projectRetrogasteiz"
+  },
+  {
+    "title": "Renfe EnHora",
+    "image": "portfolio/renfe-enhora.png",
+    "code": "https://github.com/0x10-z/renfe-enhora",
+    "url": "https://renfe-enhora.vercel.app/",
+    "tags": [
+      "React",
+      "Next.js",
+      "Vercel",
+      "Web scraping"
+    ],
+    "text": "projectRenfeEnHora"
+  },
   {
     "title": "MkDocs Material Preview VSCode Plugin",
     "image": "portfolio/vscode-material-plugin.png",
@@ -313,17 +345,39 @@ export const projects = [
     "text": "projectMkdocsMaterialPreview"
   },
   {
-    "title": "Renfe EnHora",
-    "image": "portfolio/renfe-enhora.png",
-    "code": "https://github.com/0x10-z/renfe-enhora",
-    "url": "https://renfe-enhora.vercel.app/",
+    "title": "Juntas Generales de Álava",
+    "image": "portfolio/jjgg.png",
+    "url": "https://jjgg-web.vercel.app/",
     "tags": [
       "React",
-      "Next.js",
-      "Vercel",
+      "Personal",
+      "Solo front",
       "Web scraping"
     ],
-    "text": "projectRenfeEnHora"
+    "text": "projectJjgg"
+  },
+  {
+    "title": "One Cat a Day",
+    "image": "portfolio/one-cat-a-day.png",
+    "code": "https://github.com/0x10-z/One-Cat-a-Day",
+    "url": "https://one-cat-a-day.vercel.app/",
+    "tags": [
+      "React Native",
+      "Mobile App",
+      "Humor",
+      "Daily Content"
+    ],
+    "text": "projectOneCatADay"
+  },
+  {
+    "title": "NSE Helper",
+    "image": "portfolio/nse-helper.webp",
+    "url": "/nse-helper",
+    "tags": [
+      "Nmap",
+      "NSE"
+    ],
+    "text": "projectNseHelper"
   },
   {
     "title": "Dwitter",
@@ -377,19 +431,6 @@ export const projects = [
     "text": "projectIptvListManager"
   },
   {
-    "title": "One Cat a Day",
-    "image": "portfolio/one-cat-a-day.png",
-    "code": "https://github.com/0x10-z/One-Cat-a-Day",
-    "url": "https://one-cat-a-day.vercel.app/",
-    "tags": [
-      "React Native",
-      "Mobile App",
-      "Humor",
-      "Daily Content"
-    ],
-    "text": "projectOneCatADay"
-  },
-  {
     "title": "Music Player",
     "image": "portfolio/gasteizko-rap.png",
     "code": "https://github.com/0x10-z/gasteizko-rap-player/",
@@ -399,33 +440,6 @@ export const projects = [
       "Music"
     ],
     "text": "projectGasteizkoRap"
-  },
-  {
-    "title": "Juntas Generales de Álava",
-    "image": "portfolio/jjgg.png",
-    "url": "https://jjgg-web.vercel.app/",
-    "tags": [
-      "React",
-      "Personal",
-      "Solo front",
-      "Web scraping"
-    ],
-    "text": "projectJjgg"
-  },
-  {
-    "title": "Retrogasteiz",
-    "image": "portfolio/retrogasteiz_landscape2.png",
-    "code": "https://github.com/0x10-z/retrogasteiz",
-    "url": "https://retrogasteiz.com",
-    "tags": [
-      "Python",
-      "AI",
-      "Image Processing",
-      "Photography",
-      "Personal",
-      "Web scraping"
-    ],
-    "text": "projectRetrogasteiz"
   },
   {
     "title": "DB Multiverse",
@@ -484,16 +498,6 @@ export const projects = [
       "PyGame"
     ],
     "text": "projectBreakout"
-  },
-  {
-    "title": "NSE Helper",
-    "image": "portfolio/nse-helper.webp",
-    "url": "/nse-helper",
-    "tags": [
-      "Nmap",
-      "NSE"
-    ],
-    "text": "projectNseHelper"
   },
   {
     "title": "Password Checker",

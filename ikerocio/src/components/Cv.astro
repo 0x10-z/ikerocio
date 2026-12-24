@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import photo from '../assets/iker.png'
-import { certs, educations, experiences, projects, rrss, skills } from '../data/cv'
+import { certs, educations, experiences, featured, projects, rrss, skills } from '../data/cv'
 import en from '../i18n/en.json'
 import es from '../i18n/es.json'
 import Base from '../layouts/Base.astro'
@@ -34,7 +34,7 @@ const schema = [
       description: t('metaDescription'),
       email: 'mailto:iker@ikerocio.com',
       jobTitle: t('roleBystronic'),
-      worksFor: { '@type': 'Organization', name: experiences[0].title, url: experiences[0].url },
+      worksFor: experiences.slice(0, 2).map((e) => ({ '@type': 'Organization', name: e.title, url: e.url })),
       alumniOf: [...new Set(educations.map((e) => t(e.title)))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       knowsAbout: skills.map((s) => t(s.title)),
       sameAs: rrss.map((r) => r.url).filter((url) => url.startsWith('https')),
@@ -50,19 +50,9 @@ const latest = (await getPosts()).slice(0, 3)
       <h1>Iker Ocio Zuazo</h1>
       <p class="lead">{t('role')}</p>
       <p>{t('personalDescription1')}</p>
+      <p>{t('aboutMeDescription')}</p>
       <p>{t('personalDescription2')} {t('personalDescription4')}</p>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2>{t('skills')}</h2>
-    <div class="skills">
-      {skills.map((s) => (
-        <div>
-          <h3><Icon name={s.icon} color={s.color} />{t(s.title)}</h3>
-          <p>{t(s.text)}</p>
-        </div>
-      ))}
+      <ul class="plain social" aria-label={t('socialNetworks')}>{rrss.map((r) => <li><Icon name={r.icon} /><a href={r.url}>{r.title}</a></li>)}</ul>
     </div>
   </section>
 
@@ -72,11 +62,13 @@ const latest = (await getPosts()).slice(0, 3)
       <div>
         {experiences.map((e) => (
           <article class="job">
-            <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
+            {e.image
+              ? <Image src={img(e.image)} alt="" width={48} densities={[1, 2]} />
+              : <span class="logo" style={`background: ${e.color}`}><Icon name={e.icon!} /></span>}
             <div>
               <h3>{e.title} {e.url === '#' ? <span class="date">{t(e.date)}</span> : <a class="date" href={e.url}>{t(e.date)}</a>}</h3>
               <p>{t(e.text)}</p>
-              <ul class="tags">{e.badges.map((b) => <li>{b}</li>)}</ul>
+              {e.badges.length > 0 && <ul class="tags">{e.badges.map((b) => <li>{b}</li>)}</ul>}
             </div>
           </article>
         ))}
@@ -99,11 +91,19 @@ const latest = (await getPosts()).slice(0, 3)
         ))}
         <h3 class="sub"><Icon name="faCertificate" />{t('cert')}</h3>
         <ul class="plain">{certs.map((c) => <li><a href={c.url}>{t(c.title)}</a></li>)}</ul>
-        <h3 class="sub"><Icon name="faUser" />{t('aboutMe')}</h3>
-        <p>{t('aboutMeDescription')}</p>
-        <h3 class="sub"><Icon name="faShareNodes" />{t('socialNetworks')}</h3>
-        <ul class="plain">{rrss.map((r) => <li><Icon name={r.icon} /><a href={r.url}>{r.title}</a></li>)}</ul>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>{t('skills')}</h2>
+    <div class="skills">
+      {skills.map((s) => (
+        <div>
+          <h3><Icon name={s.icon} color={s.color} />{t(s.title)}</h3>
+          <p>{t(s.text)}</p>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -116,7 +116,7 @@ const latest = (await getPosts()).slice(0, 3)
   <section class="wrap" id="portfolio">
     <h2>{t('projects')}</h2>
     <div class="projects">
-      {projects.map((p) => (
+      {projects.slice(0, featured).map((p) => (
         <article>
           <Image src={img(p.image)} alt="" width={400} height={220} fit="cover" densities={[1, 2]} />
           <h3>{p.title}</h3>
@@ -129,6 +129,16 @@ const latest = (await getPosts()).slice(0, 3)
         </article>
       ))}
     </div>
+    <h3 class="sub">{t('moreProjects')}</h3>
+    <ul class="more-projects">
+      {projects.slice(featured).map((p) => (
+        <li>
+          <a href={p.url ?? p.code}>{p.title}</a>
+          <span>{t(p.text).replace(/\.$/, '')}.</span>
+          {p.url && p.code && <a href={p.code}>{t('code')}<span class="sr">: {p.title}</span></a>}
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
 <script>

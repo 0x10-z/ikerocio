@@ -53,15 +53,18 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
 .version { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 0; color: var(--soft); font-size: 0.8125rem; }
 .version .icon { transform: scaleX(-1); }
 
-.hero { display: flex; align-items: center; gap: 40px; }
+.hero { display: flex; align-items: flex-start; gap: 40px; }
 .hero img { border-radius: 8px; width: 200px; flex: none; }
+.hero p { max-width: 75ch; margin-block: 12px; }
 .lead { font-size: 1.1875rem; }
+.social { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 32px; }
 .skills h3, .sub { display: flex; align-items: center; gap: 10px; }
 .skills p { margin: 8px 0 0; font-size: 0.9375rem; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; }
 .job { display: flex; gap: 16px; margin-bottom: 28px; }
 .job img { width: 48px; height: 48px; object-fit: contain; flex: none; border-radius: 6px; background: #fff; }
+.job .logo { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 6px; color: #fff; font-size: 1.25rem; }
 .job p { margin: 4px 0 8px; font-size: 0.9375rem; }
 .date { font-weight: 700; margin-left: 4px; white-space: nowrap; }
 span.date { color: var(--soft); }
@@ -85,6 +88,11 @@ summary { cursor: pointer; color: var(--link); padding-block: 6px; }
 .projects h3 { margin-top: 14px; font-size: 1.1875rem; }
 .projects p { margin: 4px 0; font-size: 0.9375rem; }
 .projects .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 14px; }
+.more-projects { list-style: none; padding: 0; margin: 0; }
+.more-projects li { display: grid; grid-template-columns: 220px 1fr auto; gap: 0 24px; padding-block: 8px; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+.more-projects a { padding-block: 4px; }
+.more-projects li > a:first-child { font-weight: 600; }
+.more-projects li > span { padding-block: 4px; }
 .button { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 16px; border: 1px solid var(--soft); border-radius: 10px; color: var(--strong); font-weight: 600; text-decoration: none; }
 .button.main { background: var(--yellow); border-color: var(--yellow); color: #1f2224; }
 .button:hover { text-decoration: underline; }
@@ -140,6 +148,8 @@ th, td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var
   .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
   .hero img { width: 132px; }
   .posts > li { grid-template-columns: 1fr; }
+  .more-projects li { grid-template-columns: 1fr auto; }
+  .more-projects li > span { grid-row: 2; grid-column: 1 / -1; }
   .more { grid-template-columns: 1fr; }
   .more a:last-child:not(:first-child) { text-align: left; }
 }
