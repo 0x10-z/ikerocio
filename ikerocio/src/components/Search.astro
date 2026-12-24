@@ -1,0 +1,162 @@
+<div class="search">
+  <label class="sr" for="search">Buscar en el blog</label>
+  <input id="search" type="search" placeholder="Buscar en los posts" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" />
+  <div id="suggestions" role="listbox" aria-label="Sugerencias" hidden></div>
+</div>
+<script>
+  interface Post { id: string; title: string; tags: string[]; sections: { slug: string; heading: string; text: string }[] }
+
+  // Sin tildes ni mayúsculas. Conserva la longitud para poder marcar las palabras en el texto original.
+  const clean = (s: string) => s.replace(/\p{L}/gu, (c) => (c.length > 1 ? c : c.normalize('NFD')[0].toLowerCase()))
+  const alnum = /[\p{L}\p{N}]/u
+  /** Posición de una palabra que empieza por `word`, o -1 */
+  const find = (text: string, word: string, from = 0) => {
+    for (let i = text.indexOf(word, from); i >= 0; i = text.indexOf(word, i + 1))
+      if (i === 0 || !alnum.test(text[i - 1]) || !alnum.test(word[0])) return i
+    return -1
+  }
+
+  const input = document.querySelector<HTMLInputElement>('#search')!
+  const box = document.getElementById('suggestions')!
+  const items = [...document.querySelectorAll<HTMLElement>('.posts > li')].map((el) => ({
+    el,
+    id: el.querySelector('a')!.pathname.split('/').pop()!,
+    text: clean(el.textContent!),
+  }))
+
+  type Section = { url: string; title: string; heading: string; text: string; cTitle: string; cHeading: string; cText: string; cTags: string }
+  let index: { id: string; all: string; sections: Section[] }[] | undefined
+  let loading: Promise<void> | undefined
+  const load = () =>
+    (loading ??= fetch('/search.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((posts: Post[]) => {
+        index = posts.map(({ id, title, tags, sections }) => {
+          const cTitle = clean(title)
+          const cTags = clean(tags.join(' '))
+          const list = sections.map((s) => ({
+            url: `/blog/${id}${s.slug && `#${s.slug}`}`,
+            title, heading: s.heading, text: s.text,
+            cTitle, cTags, cHeading: clean(s.heading), cText: clean(s.text),
+          }))
+          return { id, all: [cTitle, cTags, ...list.map((s) => `${s.cHeading} ${s.cText}`)].join(' '), sections: list }
+        })
+        update()
+      })
+      // Sin índice, la lista se sigue filtrando por título y resumen
+      .catch(() => { loading = undefined }))
+
+  /** Texto con las palabras buscadas en <mark> */
+  const marked = (tag: string, text: string, words: string[]) => {
+    const el = document.createElement(tag)
+    const low = clean(text)
+    let at = 0
+    while (at < text.length) {
+      let next = -1
+      let size = 0
+      for (const w of words) {
+        const i = find(low, w, at)
+        if (i >= 0 && (next < 0 || i < next || (i === next && w.length > size))) { next = i; size = w.length }
+      }
+      if (next < 0) break
+      const mark = document.createElement('mark')
+      mark.textContent = text.slice(next, next + size)
+      el.append(text.slice(at, next), mark)
+      at = next + size
+    }
+    el.append(text.slice(at))
+    return el
+  }
+  const excerpt = (s: Section, words: string[]) => {
+    const hit = Math.min(...words.map((w) => find(s.cText, w)).filter((i) => i >= 0))
+    const from = hit > 50 && hit !== Infinity ? s.text.indexOf(' ', hit - 50) + 1 : 0
+    const start = from > hit ? hit : from
+    const end = start + 140 < s.text.length ? s.text.lastIndexOf(' ', start + 140) : s.text.length
+    return (start ? '… ' : '') + s.text.slice(start, end > start ? end : start + 140) + (end < s.text.length ? '…' : '')
+  }
+
+  const suggest = (words: string[]) => {
+    const found: { s: Section; score: number }[] = []
+    for (const post of index!) {
+      const hits = post.sections.flatMap((s, n) => {
+        let score = 0
+        let own = n === 0
+        for (const w of words) {
+          const title = find(s.cTitle, w) >= 0
+          const heading = find(s.cHeading, w) >= 0
+          const text = find(s.cText, w) >= 0
+          const tag = find(s.cTags, w) >= 0
+          if (!title && !heading && !text && !tag) return []
+          own ||= heading || text
+          // El título solo puntúa en la entrada del post, para no repetirlo en cada apartado
+          score += (title && n === 0 ? 10 : 0) + (heading ? 6 : 0) + (tag && n === 0 ? 3 : 0) + (text ? 1 : 0)
+        }
+        return own ? [{ s, score }] : []
+      })
+      found.push(...hits.sort((a, b) => b.score - a.score).slice(0, 2))
+    }
+    return found.sort((a, b) => b.score - a.score).slice(0, 7).map(({ s }) => s)
+  }
+
+  let active = -1
+  const options = () => [...box.children] as HTMLAnchorElement[]
+  const select = (n: number) => {
+    active = n
+    options().forEach((o, i) => o.setAttribute('aria-selected', String(i === n)))
+    const o = options()[n]
+    if (o) { input.setAttribute('aria-activedescendant', o.id); o.scrollIntoView({ block: 'nearest' }) }
+    else input.removeAttribute('aria-activedescendant')
+  }
+  const open = (yes: boolean) => {
+    box.hidden = !yes || !box.childElementCount
+    input.setAttribute('aria-expanded', String(!box.hidden))
+    if (box.hidden) select(-1)
+  }
+
+  const update = () => {
+    const words = clean(input.value).split(/\s+/).filter(Boolean)
+    for (const { el, id, text } of items) {
+      const all = index?.find((p) => p.id === id)?.all
+      el.hidden = !words.every((w) => text.includes(w) || (all && find(all, w) >= 0))
+    }
+    document.getElementById('empty')!.hidden = items.some(({ el }) => !el.hidden)
+
+    const list = index && words.join('').length > 1 ? suggest(words) : []
+    box.replaceChildren(
+      ...list.map((s, i) => {
+        const a = document.createElement('a')
+        a.id = `suggestion-${i}`
+        a.href = s.url
+        a.tabIndex = -1
+        a.setAttribute('role', 'option')
+        a.append(marked('strong', s.heading || s.title, words))
+        if (s.heading) a.append(marked('small', s.title, words))
+        a.append(marked('span', excerpt(s, words), words))
+        return a
+      }),
+    )
+    select(-1)
+    open(document.activeElement === input)
+  }
+
+  input.addEventListener('focus', () => { load(); open(true) })
+  input.addEventListener('input', () => { load(); update() })
+  input.addEventListener('keydown', (e) => {
+    const n = box.childElementCount
+    if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); open(false) }
+    else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); options()[active].click() }
+    else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && n) {
+      e.preventDefault()
+      if (box.hidden) open(true)
+      // -1 es el propio campo: se pasa por él al dar la vuelta
+      select(((active + 1 + (e.key === 'ArrowDown' ? 1 : n)) % (n + 1)) - 1)
+    }
+  })
+  // Pulsar una sugerencia no debe quitar el foco antes del clic
+  box.addEventListener('mousedown', (e) => e.preventDefault())
+  box.addEventListener('click', () => open(false))
+  input.addEventListener('blur', () => open(false))
+  // Al volver atrás, el navegador puede restaurar lo escrito
+  if (input.value) load()
+  update()
+</script>
