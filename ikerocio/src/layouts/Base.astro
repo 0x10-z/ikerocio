@@ -1,0 +1,113 @@
+---
+import '../styles.css'
+import logo from '../assets/io-icon.png'
+import { Image } from 'astro:assets'
+import Icon from '../components/Icon.astro'
+
+interface Props {
+  title: string
+  description: string
+  lang?: 'es' | 'en'
+  image?: string
+  article?: { date: Date; updated?: Date }
+  /** Solo la portada existe en los dos idiomas */
+  translated?: boolean
+  noindex?: boolean
+}
+const { title, description, lang = 'es', image = '/og.png', article, translated, noindex } = Astro.props
+const abs = (path: string) => new URL(path, Astro.site).href
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1') || '/'
+const url = abs(path)
+const home = lang === 'en' ? '/en' : '/'
+const nav = [
+  { href: home, text: 'CV' },
+  { href: '/blog', text: 'Blog' },
+  { href: `${home}#portfolio`, text: lang === 'en' ? 'Projects' : 'Proyectos' },
+]
+const jsonLd = article && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  image: abs(image),
+  url,
+  inLanguage: 'es',
+  datePublished: article.date.toISOString(),
+  dateModified: (article.updated ?? article.date).toISOString(),
+  author: { '@type': 'Person', name: 'Iker Ocio Zuazo', url: abs('/') },
+}
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === 'Iker Ocio Zuazo' ? `${title} | CV` : `${title} | Iker Ocio`}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="es" href={abs('/')} />
+        <link rel="alternate" hreflang="en" href={abs('/en')} />
+        <link rel="alternate" hreflang="x-default" href={abs('/')} />
+      </>
+    )}
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Iker Ocio" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
+    <meta property="og:image" content={abs(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Blog de Iker" href="/feed.xml" />
+    <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+    <script is:inline>
+      {
+        let theme
+        try { theme = localStorage.getItem('theme') } catch {}
+        theme ??= matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+      }
+    </script>
+    {import.meta.env.PROD && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-5DWQZQ9EZD"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || []
+          function gtag() { dataLayer.push(arguments) }
+          gtag('js', new Date())
+          gtag('config', 'G-5DWQZQ9EZD')
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href={home}><Image src={logo} alt="" width={40} height={40} />Iker Ocio Zuazo</a>
+      <nav>
+        {nav.map((n) => <a href={n.href} aria-current={n.href === path || (n.text === 'Blog' && path.startsWith('/blog')) ? 'page' : undefined}>{n.text}</a>)}
+        {translated && (lang === 'en' ? <a href="/" lang="es">Español</a> : <a href="/en" lang="en">English</a>)}
+        <button id="theme" type="button" aria-label={lang === 'en' ? 'Switch light or dark theme' : 'Cambiar entre tema claro y oscuro'}><Icon name="faCircleHalfStroke" /></button>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="wrap">
+      <a href="mailto:iker@ikerocio.com">iker@ikerocio.com</a>
+      <a href="https://www.linkedin.com/in/iker-ocio-zuazo/">LinkedIn</a>
+      <a href="https://github.com/0x10-z">GitHub</a>
+      <a href="/feed.xml">RSS</a>
+    </footer>
+    <script>
+      document.getElementById('theme')!.addEventListener('click', () => {
+        const root = document.documentElement
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+        try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+      })
+    </script>
+  </body>
+</html>

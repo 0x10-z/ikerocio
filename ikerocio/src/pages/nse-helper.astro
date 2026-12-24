@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Nmap Scripts Helper" description="Search official and third-party Nmap NSE scripts and copy the command to run them." lang="en">
+  <section class="wrap narrow">
+    <h1>Nmap Scripts Helper</h1>
+    <p>Scripts from <a href="https://nmap.org/nsedoc/scripts/">nmap.org</a>, <a href="https://github.com/nmap/nmap">nmap/nmap</a> and <a href="https://github.com/cldrn/nmap-nse-scripts">cldrn/nmap-nse-scripts</a>.</p>
+    <label for="search">Search scripts</label>
+    <input id="search" type="search" autocomplete="off" autocapitalize="off" />
+    <p id="count" role="status">Loading…</p>
+    <ul id="scripts" class="scripts"></ul>
+  </section>
+</Base>
+<script>
+  type Script = { name: string; description: string; url?: string }
+  const LIMIT = 50
+  const input = document.querySelector<HTMLInputElement>('#search')!
+  const count = document.getElementById('count')!
+  const list = document.getElementById('scripts')!
+  let scripts: Script[] = []
+
+  const card = (s: Script) => {
+    const li = document.createElement('li')
+    const title = document.createElement('h2')
+    title.textContent = s.name
+    const text = document.createElement('p')
+    text.textContent = s.description.replace(/([^\n])\n(?![\n*\s-])/g, '$1 ')
+    const code = document.createElement('code')
+    code.textContent = `nmap --script ${s.name} [target]`
+    const copy = document.createElement('button')
+    copy.type = 'button'
+    copy.textContent = 'Copy'
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent!)
+        copy.textContent = 'Copied'
+      } catch {
+        copy.textContent = 'Could not copy'
+      }
+      setTimeout(() => (copy.textContent = 'Copy'), 1500)
+    })
+    const link = document.createElement('a')
+    link.href = s.url ?? `https://nmap.org/nsedoc/scripts/${s.name}.html`
+    link.textContent = 'Source'
+    const row = document.createElement('div')
+    row.append(code, copy, link)
+    li.append(title, text, row)
+    return li
+  }
+  const show = () => {
+    const word = input.value.trim().toLowerCase()
+    const found = scripts.filter((s) => s.name.toLowerCase().includes(word))
+    count.textContent = found.length > LIMIT ? `${found.length} scripts, showing the first ${LIMIT}` : `${found.length} scripts`
+    list.replaceChildren(...found.slice(0, LIMIT).map(card))
+  }
+  try {
+    const response = await fetch('/nse-scripts.json')
+    if (!response.ok) throw new Error(String(response.status))
+    scripts = await response.json()
+    show()
+    input.addEventListener('input', show)
+  } catch {
+    count.textContent = 'The list could not be loaded. Reload the page to try again.'
+  }
+</script>

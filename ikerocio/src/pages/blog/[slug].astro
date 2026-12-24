@@ -1,0 +1,62 @@
+---
+import { getImage } from 'astro:assets'
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import { formatDate, getPosts, tagSlug } from '../../lib/blog'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }))
+}
+
+const { post, newer, older } = Astro.props
+const { title, date, updated, summary, tags, image, draft } = post.data
+const { Content, headings } = await render(post)
+const index = headings.filter((h) => h.depth <= 3)
+const top = Math.min(...index.map((h) => h.depth))
+const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 200))
+const og = image && (await getImage({ src: image, width: 1200, format: 'jpg', quality: 80 })).src
+---
+<Base title={title} description={summary} image={og} article={{ date, updated }} noindex={draft}>
+  <article class="wrap narrow">
+    <header class="post-head">
+      <h1>{title}</h1>
+      <p>
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time> · {minutes} min de lectura
+        {updated && <> · Actualizado el {formatDate(updated)}</>}
+      </p>
+      <ul class="tags">{tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}`}>{tag}</a></li>)}</ul>
+    </header>
+    {index.length > 2 && (
+      <details class="index">
+        <summary>Índice</summary>
+        <ul>{index.map((h) => <li class={h.depth > top ? 'deep' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </details>
+    )}
+    <div class="prose"><Content /></div>
+    <nav class="more" aria-label="Más posts">
+      {older && <a href={`/blog/${older.id}`}><span>Anterior</span>{older.data.title}</a>}
+      {newer && <a href={`/blog/${newer.id}`}><span>Siguiente</span>{newer.data.title}</a>}
+    </nav>
+  </article>
+</Base>
+<script>
+  for (const pre of document.querySelectorAll<HTMLElement>('.prose pre')) {
+    const box = document.createElement('div')
+    box.className = 'code'
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = 'Copiar'
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText)
+        button.textContent = 'Copiado'
+      } catch {
+        button.textContent = 'No se pudo copiar'
+      }
+      setTimeout(() => (button.textContent = 'Copiar'), 1500)
+    })
+    pre.replaceWith(box)
+    box.append(pre, button)
+  }
+</script>

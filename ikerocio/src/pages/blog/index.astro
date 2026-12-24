@@ -1,0 +1,32 @@
+---
+import PostList from '../../components/PostList.astro'
+import Base from '../../layouts/Base.astro'
+import { getPosts, getTags, tagSlug } from '../../lib/blog'
+
+const posts = await getPosts()
+const tags = await getTags()
+---
+<Base title="Blog" description="A veces escribo sobre hacking, tecnología y curiosidades.">
+  <section class="wrap narrow">
+    <h1>Blog</h1>
+    <p class="lead">A veces escribo sobre hacking, tecnología y curiosidades.</p>
+    <label class="sr" for="search">Buscar en el blog</label>
+    <input id="search" type="search" placeholder="Buscar por título, tema o resumen" autocomplete="off" />
+    <ul class="tags big">{tags.map(([tag, n]) => <li><a href={`/tags/${tagSlug(tag)}`}>{tag} ({n})</a></li>)}</ul>
+    <PostList posts={posts} />
+    <p id="empty" role="status" hidden>No hay posts con esas palabras.</p>
+  </section>
+</Base>
+<script>
+  // Filtra la lista ya cargada, sin distinguir tildes ni mayúsculas
+  const clean = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  const input = document.querySelector<HTMLInputElement>('#search')!
+  const items = [...document.querySelectorAll<HTMLElement>('.posts > li')].map((el) => ({ el, text: clean(el.textContent!) }))
+  const filter = () => {
+    const words = clean(input.value).split(/\s+/)
+    for (const { el, text } of items) el.hidden = !words.every((w) => text.includes(w))
+    document.getElementById('empty')!.hidden = items.some(({ el }) => !el.hidden)
+  }
+  input.addEventListener('input', filter)
+  filter()
+</script>
