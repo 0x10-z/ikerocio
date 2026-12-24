@@ -64,7 +64,6 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; }
 .job { display: flex; gap: 16px; margin-bottom: 28px; }
 .job img { width: 48px; height: 48px; object-fit: contain; flex: none; border-radius: 6px; background: #fff; }
-.job .logo { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 6px; color: #fff; font-size: 1.25rem; }
 .job p { margin: 4px 0 8px; font-size: 0.9375rem; }
 .date { font-weight: 700; margin-left: 4px; white-space: nowrap; }
 span.date { color: var(--soft); }
