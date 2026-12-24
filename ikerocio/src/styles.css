@@ -53,9 +53,11 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; color: v
 .version { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 0; color: var(--soft); font-size: 0.8125rem; }
 .version .icon { transform: scaleX(-1); }
 
-.hero { display: flex; align-items: center; gap: 40px; }
+.hero { display: flex; align-items: flex-start; gap: 40px; }
 .hero img { border-radius: 8px; width: 200px; flex: none; }
+.hero p { max-width: 75ch; margin-block: 12px; }
 .lead { font-size: 1.1875rem; }
+.social { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 32px; }
 .skills h3, .sub { display: flex; align-items: center; gap: 10px; }
 .skills p { margin: 8px 0 0; font-size: 0.9375rem; }

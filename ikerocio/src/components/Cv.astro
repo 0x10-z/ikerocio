@@ -50,7 +50,9 @@ const latest = (await getPosts()).slice(0, 3)
       <h1>Iker Ocio Zuazo</h1>
       <p class="lead">{t('role')}</p>
       <p>{t('personalDescription1')}</p>
+      <p>{t('aboutMeDescription')}</p>
       <p>{t('personalDescription2')} {t('personalDescription4')}</p>
+      <ul class="plain social" aria-label={t('socialNetworks')}>{rrss.map((r) => <li><Icon name={r.icon} /><a href={r.url}>{r.title}</a></li>)}</ul>
     </div>
   </section>
 
@@ -87,10 +89,6 @@ const latest = (await getPosts()).slice(0, 3)
         ))}
         <h3 class="sub"><Icon name="faCertificate" />{t('cert')}</h3>
         <ul class="plain">{certs.map((c) => <li><a href={c.url}>{t(c.title)}</a></li>)}</ul>
-        <h3 class="sub"><Icon name="faUser" />{t('aboutMe')}</h3>
-        <p>{t('aboutMeDescription')}</p>
-        <h3 class="sub"><Icon name="faShareNodes" />{t('socialNetworks')}</h3>
-        <ul class="plain">{rrss.map((r) => <li><Icon name={r.icon} /><a href={r.url}>{r.title}</a></li>)}</ul>
       </div>
     </div>
   </section>
