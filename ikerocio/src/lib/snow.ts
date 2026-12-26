@@ -6,7 +6,7 @@
 const COLUMN = 2 // px de ancho de cada columna de nieve
 const HEADROOM = 24 // espacio libre sobre el elemento para dibujar el montón
 const GRAVITY = 260
-const LEVEL = 0.1 // por debajo de unos 6 grados, la pantalla cuenta como nivelada
+const LEVEL = 0.14 // por debajo de unos 8 grados, la pantalla cuenta como nivelada
 
 interface Flake { x: number; y: number; r: number; speed: number; phase: number }
 interface Crumb { x: number; y: number; vx: number; vy: number; r: number; life: number }
@@ -23,10 +23,13 @@ function watchTilt(elements: Element[], onTilt: (tilt: number) => void) {
   const read = ({ beta, gamma }: DeviceOrientationEvent) => {
     if (beta === null || gamma === null) return
     const rad = Math.PI / 180
-    const turn = (screen.orientation?.angle ?? 0) * rad
+    // En el iPad, screen.orientation cuenta el giro desde horizontal y el sensor desde
+    // vertical; window.orientation usa la misma referencia que el sensor
+    const turn = (window.orientation ?? screen.orientation?.angle ?? 0) * rad
     const x = Math.sin(gamma * rad) * Math.cos(beta * rad)
     const y = -Math.sin(beta * rad)
-    onTilt(x * Math.cos(turn) - y * Math.sin(turn))
+    const side = x * Math.cos(turn) - y * Math.sin(turn)
+    onTilt(Math.sign(side) * Math.max(0, Math.abs(side) - LEVEL))
   }
   // Donde no hace falta permiso, funciona ya; donde sí, no llega nada hasta tenerlo
   addEventListener('deviceorientation', read)
@@ -128,14 +131,14 @@ class Pile {
     const { snow, limit } = this
     const count = snow.length
     const middle = count >> 1
-    const steep = Math.max(0, Math.abs(tilt) - LEVEL)
+    const steep = Math.abs(tilt)
 
     for (const side of this.sides) {
       // `at(0)` es la columna del borde y crece hacia el centro
       const at = (n: number) => (side.dir < 0 ? n : count - 1 - n)
 
       // Con la pantalla inclinada, toda la nieve resbala hacia el lado bajo
-      if (steep > 0) {
+      if (steep > 0.01) {
         side.slide = 0
         if (side.dir === Math.sign(tilt)) {
           const share = Math.min(0.9, (steep * 450 * dt) / COLUMN)
