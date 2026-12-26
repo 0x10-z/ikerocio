@@ -6,6 +6,7 @@
 const COLUMN = 2 // px de ancho de cada columna de nieve
 const HEADROOM = 24 // espacio libre sobre el elemento para dibujar el montón
 const GRAVITY = 260
+const LEVEL = 0.1 // por debajo de unos 6 grados, la pantalla cuenta como nivelada
 
 interface Flake { x: number; y: number; r: number; speed: number; phase: number }
 interface Crumb { x: number; y: number; vx: number; vy: number; r: number; life: number }
@@ -13,6 +14,38 @@ interface Crumb { x: number; y: number; vx: number; vy: number; r: number; life:
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 const ease = (n: number) => n * n * (3 - 2 * n)
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
+/**
+ * Inclinación lateral de la pantalla: -1 a la izquierda, 0 nivelada, 1 a la derecha.
+ * iOS solo da acceso al sensor si se pide tras un toque, así que ahí se pide al
+ * tocar uno de los elementos nevados y no nada más entrar.
+ */
+function watchTilt(elements: Element[], onTilt: (tilt: number) => void) {
+  const read = ({ beta, gamma }: DeviceOrientationEvent) => {
+    if (beta === null || gamma === null) return
+    const rad = Math.PI / 180
+    const turn = (screen.orientation?.angle ?? 0) * rad
+    const x = Math.sin(gamma * rad) * Math.cos(beta * rad)
+    const y = -Math.sin(beta * rad)
+    onTilt(x * Math.cos(turn) - y * Math.sin(turn))
+  }
+  // Donde no hace falta permiso, funciona ya; donde sí, no llega nada hasta tenerlo
+  addEventListener('deviceorientation', read)
+  const sensor = window.DeviceOrientationEvent as
+    | (typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> })
+    | undefined
+  if (!sensor?.requestPermission) return
+
+  const taps = new AbortController()
+  const ask = async () => {
+    taps.abort()
+    if ((await sensor.requestPermission!().catch(() => 'denied')) === 'granted') {
+      removeEventListener('deviceorientation', read)
+      addEventListener('deviceorientation', read)
+    }
+  }
+  for (const element of elements) element.addEventListener('click', ask, { signal: taps.signal })
+}
+
 const isDark = () => document.documentElement.dataset.theme === 'dark'
 
 function makeCanvas(position: 'fixed' | 'absolute') {
@@ -91,16 +124,29 @@ class Pile {
     }
   }
 
-  step(dt: number) {
+  step(dt: number, tilt: number) {
     const { snow, limit } = this
     const count = snow.length
     const middle = count >> 1
+    const steep = Math.max(0, Math.abs(tilt) - LEVEL)
 
     for (const side of this.sides) {
       // `at(0)` es la columna del borde y crece hacia el centro
       const at = (n: number) => (side.dir < 0 ? n : count - 1 - n)
 
-      if (side.slide > 0) {
+      // Con la pantalla inclinada, toda la nieve resbala hacia el lado bajo
+      if (steep > 0) {
+        side.slide = 0
+        if (side.dir === Math.sign(tilt)) {
+          const share = Math.min(0.9, (steep * 450 * dt) / COLUMN)
+          for (let n = 0; n < count; n++) {
+            const moved = snow[at(n)] * share
+            snow[at(n)] -= moved
+            if (n > 0) snow[at(n - 1)] += moved
+            else side.loose += moved * COLUMN
+          }
+        }
+      } else if (side.slide > 0) {
         side.slide -= dt
         const reach = Math.floor(count * 0.42)
         const speed = 55 * ease(clamp(side.slide / 0.8))
@@ -193,9 +239,12 @@ export function startSnow(selector: string) {
   const sky = makeCanvas('fixed')
   const flakes: Flake[] = []
   let crumbs: Crumb[] = []
-  const piles = [...document.querySelectorAll(selector)].map((el) => new Pile(el, (crumb) => crumbs.push(crumb)))
+  const elements = [...document.querySelectorAll(selector)]
+  const piles = elements.map((el) => new Pile(el, (crumb) => crumbs.push(crumb)))
   let width = 0
   let height = 0
+  let tilt = 0
+  let target = 0
 
   const newFlake = (y: number): Flake => {
     const r = random(1, 2.8)
@@ -218,6 +267,7 @@ export function startSnow(selector: string) {
   const frame = (now: number) => {
     const dt = Math.min(0.033, (now - last) / 1000)
     last = now
+    tilt += (target - tilt) * Math.min(1, dt * 6)
     const { ctx } = sky
     const offset = scrollY
     const visible = piles.filter((p) => p.top > offset - 40 && p.top < offset + height + 40)
@@ -230,7 +280,9 @@ export function startSnow(selector: string) {
       const before = flake.y + offset
       flake.y += flake.speed * dt
       flake.phase += dt
-      flake.x += Math.sin(flake.phase) * 9 * dt
+      flake.x += (Math.sin(flake.phase) * 9 + tilt * flake.speed * 1.5) * dt
+      if (flake.x < -5) flake.x = width + 5
+      else if (flake.x > width + 5) flake.x = -5
       const pile = visible.find((p) => p.covers(flake.x) && before <= p.surface(flake.x) && flake.y + offset > p.surface(flake.x))
       if (pile) pile.add(flake.x, flake.r)
       if (pile || flake.y > height + 5) Object.assign(flake, newFlake(-5))
@@ -242,6 +294,7 @@ export function startSnow(selector: string) {
     crumbs = crumbs.filter((crumb) => (crumb.life -= dt) > 0)
     for (const crumb of crumbs) {
       crumb.vy = Math.min(230, crumb.vy + GRAVITY * dt)
+      crumb.vx += tilt * GRAVITY * dt
       crumb.x += crumb.vx * dt
       crumb.y += crumb.vy * dt
       ctx.globalAlpha = Math.min(0.9, crumb.life * 1.6)
@@ -254,7 +307,7 @@ export function startSnow(selector: string) {
       // Donde no se está mirando también nieva, pero sin dibujar los copos
       const seen = visible.includes(pile)
       if (!seen && Math.random() < pile.width * 0.0035 * dt) pile.add(pile.left + random(0, pile.width), random(1, 2.8))
-      pile.step(dt)
+      pile.step(dt, tilt)
       if (seen) pile.draw()
     }
     requestAnimationFrame(frame)
@@ -263,6 +316,7 @@ export function startSnow(selector: string) {
   // Al desplegar un texto o girar el móvil, los elementos cambian de sitio
   new ResizeObserver(measure).observe(document.body)
   addEventListener('resize', measure)
+  watchTilt(elements, (value) => (target = value))
   measure()
   requestAnimationFrame(frame)
 }
